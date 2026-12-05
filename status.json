@@ -1,35 +1,35 @@
 {
-  "lastChecked": "2026-12-04",
+  "lastChecked": "2026-12-05",
   "servers": [
     {
       "name": "context7",
       "status": "drift",
-      "version": "4.9.3"
+      "version": "4.9.4"
     },
     {
       "name": "everything",
-      "status": "ok",
-      "version": "2.4.0"
-    },
-    {
-      "name": "fetch",
-      "status": "ok",
-      "version": "2026.11.27"
-    },
-    {
-      "name": "filesystem",
-      "status": "ok",
+      "status": "drift",
       "version": "2.4.1"
     },
     {
+      "name": "fetch",
+      "status": "drift",
+      "version": "2026.12.5"
+    },
+    {
+      "name": "filesystem",
+      "status": "drift",
+      "version": "2.4.2"
+    },
+    {
       "name": "git",
-      "status": "ok",
-      "version": "2026.11.27"
+      "status": "drift",
+      "version": "2026.12.5"
     },
     {
       "name": "memory",
-      "status": "ok",
-      "version": "2.2.2"
+      "status": "drift",
+      "version": "2.2.3"
     },
     {
       "name": "playwright",
@@ -38,13 +38,13 @@
     },
     {
       "name": "sequential-thinking",
-      "status": "ok",
-      "version": "2.2.0"
+      "status": "drift",
+      "version": "2.2.1"
     },
     {
       "name": "time",
-      "status": "ok",
-      "version": "2026.11.27"
+      "status": "drift",
+      "version": "2026.12.5"
     }
   ],
   "notChecked": [],

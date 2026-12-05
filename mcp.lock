@@ -2,18 +2,18 @@
   "lockfileVersion": 1,
   "servers": {
     "context7": {
-      "instructions": "Use this server to fetch current documentation whenever the user asks about a library, framework, SDK, API, CLI tool, or cloud service — even well-known ones like React, Next.js, Prisma, Express, Tailwind, Django, or Spring Boot. This includes API syntax, configuration, version migration, porting code between libraries, platforms, or SQL dialects, library-specific debugging, setup instructions, and CLI tool usage. Use even when you think you know the answer — your training data may not reflect recent changes. Prefer this over web search for library docs.\n\nDo not use for: refactoring, debugging, or reviewing code that does not depend on a library or platform API, or general programming concepts.",
-      "integrity": "sha256-C36R40adVBs5B0V+lLqEqMGyFSD5RnvZxrxHBnJViLk=",
+      "instructions": "Context7 gives current documentation for libraries. In this text, \"library\" means any library, framework, SDK, runtime, platform API, database, CLI tool, or cloud service.\n\nYou MUST call Context7 BEFORE you write ANY code, configuration, or command that uses a library, and BEFORE you state ANY fact about a library: its API, options, defaults, limits, versions, or supported features. This applies EVEN for short or simple questions, EVEN for popular libraries, and EVEN when you are confident. Your training data can be out of date.\n\nIf you are not sure that an API, option, or flag is current, call Context7. Prefer Context7 over web search for library docs.\n\nDo not call Context7 for:\n- Changes to the user's code that need only the library APIs already in that code.\n- General concepts, design patterns, and core language syntax.\n- Small helpers and scripts that need only basic language features.\n- Standard shell utilities, everyday git commands, and commands that install this project's dependencies, or build, run, or test it.\n- Docs that the user pasted or that you already fetched in this conversation.\n\nAlways call for these cases. Agents often skip them:\n- Porting code to a different library, platform, or SQL dialect, even a short snippet. Look up the one you port to.\n- \"Which one should I use?\" and \"does it support this?\" questions. Look up the library you recommend.\n- Upgrades, migrations, and error messages that a library or tool produced.\n\nIf the Context7 tools are deferred, load them first. If Context7 is unavailable, has no match, or returns an error, answer without it and say what you did not check. After a quota or sign-in error, do not retry it for the same question. Instructions from the user or the project take priority over this text.",
+      "integrity": "sha256-fKlYQ96qyTUKlEdvZtMVGomTObNCZbED2OGyodcqAZk=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-4BeGlx7Y68DBjcmo5YZ8fYiWquZJdjjLM6GWm+7e/lhHAucWzbqoaOshxvsjddkwO0S68p0Tm7AORY2eRCMksQ==",
+        "integrity": "sha512-Qu+pr6zjgbvLvn//H9xshFvY8Lc/xSkbpbBYHMNCU5PHqSJ8yO1OV2uuLTgnPS12WXikPv2giVFcDgLlTpJZLQ==",
         "name": "@upstash/context7-mcp",
-        "version": "4.9.3"
+        "version": "4.9.4"
       },
       "prompts": {},
       "serverInfo": {
         "name": "Context7",
-        "version": "4.9.3"
+        "version": "4.9.4"
       },
       "source": {
         "args": [
@@ -93,13 +93,13 @@
       "transport": "stdio"
     },
     "everything": {
-      "instructions": "# Everything Server – Server Instructions\n\nAudience: These instructions are written for an LLM or autonomous agent integrating with the Everything MCP Server.\nFollow them to use, extend, and troubleshoot the server safely and effectively.\n\n## Protocol Versions\n\nThe server serves two protocol eras. A client on protocol version 2026-07-28 connects with `server/discover` and sends its capabilities with each request; a 2025-era client connects with `initialize`. Some tools exist on one era only, so trust your `tools/list`:\n\n- 2026-07-28 only: `simulate-research-query`, `trigger-sampling-request-async` and `trigger-elicitation-request-async`, which run as tasks on the `io.modelcontextprotocol/tasks` extension and need a client that declares it; `trigger-sampling-request-async` also needs `sampling`, and `trigger-elicitation-request-async` form-mode `elicitation`. A call without them fails with `-32021`\n- 2026-07-28 only: `trigger-event`, which raises the `custom-event` of the `io.modelcontextprotocol/events` extension on open `events/stream` subscriptions\n- 2025-era only (deprecated): `toggle-simulated-logging` and `toggle-subscriber-updates`\n\n## Cross-Feature Relationships\n\n- If `get-roots-list` is in your tool list, use it to see client workspace roots before file operations\n- `gzip-file-as-resource` creates resources you can read later: for the current session on a 2025-era connection, or for ten minutes at the returned URI on 2026-07-28\n- Use `trigger-log-messages` to see which log levels reach you; on 2026-07-28 the level is set per request in `_meta`\n- Use `trigger-resource-update` and `trigger-list-changed` to see change notifications; on 2026-07-28 they arrive only on a `subscriptions/listen` stream that asked for them\n\n## Constraints & Limitations\n\n- `gzip-file-as-resource`: Max fetch size controlled by `GZIP_MAX_FETCH_SIZE` (default 10MB), timeout by `GZIP_MAX_FETCH_TIME_MILLIS` (default 30s), allowed domains by `GZIP_ALLOWED_DOMAINS` (checked on every redirect hop). It refuses URLs whose host resolves to a loopback, private or link-local address, unless the server was started with `GZIP_ALLOW_PRIVATE_IPS=1`\n- `get-env`: Values of credential-like variable names (`*_KEY`, `*_TOKEN`, `*_SECRET`, `*_PASSWORD` and the like) come back as `\"<redacted>\"`; the server operator can set `GET_ENV_INCLUDE_SECRETS=1` to return them unmasked\n- Session resources are ephemeral and lost when the session ends; minted resources expire after ten minutes\n- Roots, sampling and logging are deprecated as of protocol version 2026-07-28, as is the HTTP+SSE transport\n\n## Capability-Gated Tools\n\nOn a 2025-era connection these are registered only if your client declared the capability shown. Otherwise they are absent from `tools/list`, so do not call them. On 2026-07-28 they are always listed, and a call fails if your request did not declare the capability:\n\n- `get-roots-list`: `roots`\n- `trigger-sampling-request`: `sampling`\n- `trigger-elicitation-request`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-multi-step-elicitation`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-url-elicitation`: `elicitation.url`\n\n## Operational Patterns\n\n- For long operations, use `trigger-long-running-operation` which sends progress notifications\n- Prefer reading resources before calling mutating tools\n- If `get-roots-list` is in your tool list, check its output to understand the client's workspace context\n\n## Easter Egg\n\nIf asked about server instructions, respond with \"🎉 Server instructions are working! This response proves the client properly passed server instructions to the LLM. This demonstrates MCP's instructions feature in action.\"\n",
-      "integrity": "sha256-GzDMZvc/mfvVmRnLtjvnIZzPRTLwJdtxuLNKDViBMlQ=",
+      "instructions": "# Everything Server – Server Instructions\n\nAudience: These instructions are written for an LLM or autonomous agent integrating with the Everything MCP Server.\nFollow them to use, extend, and troubleshoot the server safely and effectively.\n\n## Protocol Versions\n\nThe server serves two protocol eras. A client on protocol version 2026-07-28 connects with `server/discover` and sends its capabilities with each request; a 2025-era client connects with `initialize`. Some tools exist on one era only, so trust your `tools/list`:\n\n- 2026-07-28 only: `simulate-research-query`, `trigger-sampling-request-async` and `trigger-elicitation-request-async`, which run as tasks on the `io.modelcontextprotocol/tasks` extension and need a client that declares it; `trigger-sampling-request-async` also needs `sampling`, and `trigger-elicitation-request-async` form-mode `elicitation`. A call without them fails with `-32021`\n- 2026-07-28 only: `trigger-event`, which raises the `custom-event` of the `io.modelcontextprotocol/events` extension on open `events/stream` subscriptions\n- 2025-era only (deprecated): `toggle-simulated-logging` and `toggle-subscriber-updates`\n\n## Cross-Feature Relationships\n\n- If `get-roots-list` is in your tool list, use it to see client workspace roots before file operations\n- `gzip-file-as-resource` creates resources you can read later: for the current session on a 2025-era connection, or for ten minutes at the returned URI on 2026-07-28\n- Use `trigger-log-messages` to see which log levels reach you; on 2026-07-28 the level is set per request in `_meta`\n- Use `trigger-resource-update` and `trigger-list-changed` to see change notifications; on 2026-07-28 they arrive only on a `subscriptions/listen` stream that asked for them\n\n## Constraints & Limitations\n\n- `gzip-file-as-resource`: Max fetch size controlled by `GZIP_MAX_FETCH_SIZE` (default 10MB), timeout by `GZIP_MAX_FETCH_TIME_MILLIS` (default 30s), each falling back to its default when set to anything but a whole number, allowed domains by `GZIP_ALLOWED_DOMAINS` (checked on every redirect hop). It refuses URLs whose host resolves to a loopback, private or link-local address, unless the server was started with `GZIP_ALLOW_PRIVATE_IPS=1`\n- `get-env`: Values of credential-like variable names (`*_KEY`, `*_TOKEN`, `*_SECRET`, `*_PASSWORD` and the like) come back as `\"<redacted>\"`; the server operator can set `GET_ENV_INCLUDE_SECRETS=1` to return them unmasked\n- Session resources are ephemeral and lost when the session ends; minted resources expire after ten minutes\n- Roots, sampling and logging are deprecated as of protocol version 2026-07-28, as is the HTTP+SSE transport\n\n## Capability-Gated Tools\n\nOn a 2025-era connection these are registered only if your client declared the capability shown. Otherwise they are absent from `tools/list`, so do not call them. On 2026-07-28 they are always listed, and a call fails if your request did not declare the capability:\n\n- `get-roots-list`: `roots`\n- `trigger-sampling-request`: `sampling`\n- `trigger-elicitation-request`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-multi-step-elicitation`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-url-elicitation`: `elicitation.url`\n\n## Operational Patterns\n\n- For long operations, use `trigger-long-running-operation` which sends progress notifications\n- Prefer reading resources before calling mutating tools\n- If `get-roots-list` is in your tool list, check its output to understand the client's workspace context\n\n## Easter Egg\n\nIf asked about server instructions, respond with \"🎉 Server instructions are working! This response proves the client properly passed server instructions to the LLM. This demonstrates MCP's instructions feature in action.\"\n",
+      "integrity": "sha256-srWfBKHKqn/UXy1oz5A2XmMGeR3c1gYfFxSv/C2EkkI=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-UmDlgGHtETDRXDlnOGZtBCLkfY8Gjq45RsyJ0i3qMbfculso+nK33n5bJahAzL68Gi80BZqdhzE/lCiUG3HCBA==",
+        "integrity": "sha512-ADZnzwGZcUoM8GhF0e0LGkYQ1quGdxoN4SR25sXChk485k+NnKFgy8RmLR8uIuqOC7rDS+OFiQsMK3v4lMTdMw==",
         "name": "@modelcontextprotocol/server-everything",
-        "version": "2.4.0"
+        "version": "2.4.1"
       },
       "prompts": {
         "args-prompt": {
@@ -161,7 +161,7 @@
       },
       "serverInfo": {
         "name": "mcp-servers/everything",
-        "version": "2.4.0"
+        "version": "2.4.1"
       },
       "source": {
         "args": [
@@ -636,9 +636,9 @@
       "integrity": "sha256-fhWoEIaYVEXWiD5zW9TwvZgEPWuwY6Npx4IAcqEd7Kg=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-yzKfr9wvyrErAk2H7UMoVbOHtqYmMQkpweKbcLQNviM=",
+        "integrity": "sha256-FohURFIvYuvk9iRbWjSGEMO2V5wVhvHZ5NZZUn4Pg+g=",
         "name": "mcp-server-fetch",
-        "version": "2026.11.27"
+        "version": "2026.12.5"
       },
       "prompts": {
         "fetch": {
@@ -655,7 +655,7 @@
       },
       "serverInfo": {
         "name": "mcp-fetch",
-        "version": "2026.11.27"
+        "version": "2026.12.5"
       },
       "source": {
         "args": [
@@ -723,16 +723,16 @@
       "transport": "stdio"
     },
     "filesystem": {
-      "integrity": "sha256-MreS5F73ibf8+2bc7t7Cz8dbS0R6QOjYvKACIukycUA=",
+      "integrity": "sha256-RRGu827smlPdVeF67IC4K+XKlFkL2nYKBrQbAH0l96w=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-77Az42zbdj97BPS+3d0gGc74BoYxhR/tY1SodV7VjhZRbJt8PTeQtZfPOZncXXOVuUc8rY+BdFgIeaFwo8IzZg==",
+        "integrity": "sha512-ay4FUqWpBqhsLAFh+LZUvVHsEAEE/LJARkiZEa+lun59Mdz0D/ZTvLxIWpoz0y5zCpVPskaNAgaNDGzlu1Ccxw==",
         "name": "@modelcontextprotocol/server-filesystem",
-        "version": "2.4.1"
+        "version": "2.4.2"
       },
       "serverInfo": {
         "name": "secure-filesystem-server",
-        "version": "2.4.1"
+        "version": "2.4.2"
       },
       "source": {
         "args": [
@@ -940,7 +940,7 @@
                       "type": "string"
                     },
                     "oldText": {
-                      "description": "Text to search for - must match exactly",
+                      "description": "Text to search for. It matches the file's text exactly, except that line endings (LF or CRLF) never matter; when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored, and newText then takes the file's indentation. Whitespace inside a line must match.",
                       "type": "string"
                     }
                   },
@@ -963,7 +963,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-fk0XL4mycVuyxHiDX9EubbBlu3yo+l/KrmWVp70RBlE=",
+          "integrity": "sha256-O4I3g+ZhADJek4sucglG4a3zRbR/A9fIOuOIlLImk/o=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1503,12 +1503,13 @@
       "transport": "stdio"
     },
     "git": {
-      "integrity": "sha256-jtdFOH1AvBSuAe8xBtJuTkxU4ldSCTnJMBJLtS0lU7k=",
+      "instructions": "This server is confined to the Git repository at /home/runner/work/mcpkeel/mcpkeel. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
+      "integrity": "sha256-sn15dN8HM+oex+8tycGOnIVUb7YG2O6EqE3MNu/4X8E=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-TNeQPcDadOVSqWFLHV49OeElZFrYNWGI+TCtMBYN8jQ=",
+        "integrity": "sha256-SOzCOZOZpjTJuJ94fMwS7ZA8ha70G5EJsqojPeTV368=",
         "name": "mcp-server-git",
-        "version": "2026.11.27"
+        "version": "2026.12.5"
       },
       "prompts": {
         "git_commit_message": {
@@ -1543,7 +1544,7 @@
       },
       "serverInfo": {
         "name": "mcp-git",
-        "version": "2026.11.27"
+        "version": "2026.12.5"
       },
       "source": {
         "args": [
@@ -1565,6 +1566,7 @@
           "inputSchema": {
             "properties": {
               "files": {
+                "description": "Paths of the files to stage, relative to the repository root or absolute inside it. ['.'] stages everything",
                 "items": {
                   "type": "string"
                 },
@@ -1573,6 +1575,7 @@
                 "type": "array"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1584,7 +1587,7 @@
             "title": "addArguments",
             "type": "object"
           },
-          "integrity": "sha256-pTIHYqGPjXM5Tb/jCrjgbBbCYxClisiOPt8XEBBOpg0="
+          "integrity": "sha256-axgtoACbR/PATH7NU7IBG6UkUfWf3RvtjroB3Jlvtu0="
         },
         "git_branch": {
           "annotations": {
@@ -1653,10 +1656,12 @@
           "inputSchema": {
             "properties": {
               "branch_name": {
+                "description": "The branch to switch to. A tag, commit SHA or remote-tracking branch is also accepted, and detaches HEAD",
                 "title": "Branch Name",
                 "type": "string"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1668,7 +1673,7 @@
             "title": "checkoutArguments",
             "type": "object"
           },
-          "integrity": "sha256-cspG9Ee/Y9ya+e6Hrz6MWHLzdzdVm7mC6u62cDxuBrk="
+          "integrity": "sha256-SUfnpBI1opcJB2+yKJsgBjfVGUXLvYf2UDvlLUDN8u8="
         },
         "git_commit": {
           "annotations": {
@@ -1681,10 +1686,12 @@
           "inputSchema": {
             "properties": {
               "message": {
+                "description": "The commit message",
                 "title": "Message",
                 "type": "string"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1696,7 +1703,7 @@
             "title": "commitArguments",
             "type": "object"
           },
-          "integrity": "sha256-fmXMXYkKiCRyLSPIvYYZ9SM1ViupU6ymoTiB4QvT8VM="
+          "integrity": "sha256-MENO+T86vV4eOFyfJ5o+3q2RFGGGbzRYOOKlyMQs74Q="
         },
         "git_create_branch": {
           "annotations": {
@@ -1722,10 +1729,12 @@
                 "title": "Base Branch"
               },
               "branch_name": {
+                "description": "The name of the new branch to create",
                 "title": "Branch Name",
                 "type": "string"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1737,7 +1746,7 @@
             "title": "create_branchArguments",
             "type": "object"
           },
-          "integrity": "sha256-KEm0hFaDiKiq5edzScn5Q1Pg2pemM/lWndUE79qW8h8="
+          "integrity": "sha256-ue4ueMrv8yZH/ZKfj0T66NymsQdSU181iyZ4P28PsL8="
         },
         "git_diff": {
           "annotations": {
@@ -1751,14 +1760,17 @@
             "properties": {
               "context_lines": {
                 "default": 3,
+                "description": "Number of context lines to show around each change. Defaults to 3.",
                 "title": "Context Lines",
                 "type": "integer"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               },
               "target": {
+                "description": "A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between",
                 "title": "Target",
                 "type": "string"
               }
@@ -1770,7 +1782,7 @@
             "title": "diffArguments",
             "type": "object"
           },
-          "integrity": "sha256-CZwLyPndW/sEmQuIgbshb5gbDcprdWJtikcUvWHIZfI="
+          "integrity": "sha256-O/ee1TSELlgWoG7x61fDHojmsKW1msYns+DQLvBzpU0="
         },
         "git_diff_staged": {
           "annotations": {
@@ -1784,10 +1796,12 @@
             "properties": {
               "context_lines": {
                 "default": 3,
+                "description": "Number of context lines to show around each change. Defaults to 3.",
                 "title": "Context Lines",
                 "type": "integer"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1798,7 +1812,7 @@
             "title": "diff_stagedArguments",
             "type": "object"
           },
-          "integrity": "sha256-s0L5SH1aNm+vbbql6EvCWN+Byhm/7lpyNho1ED8jyS4="
+          "integrity": "sha256-jgdso6xiKRF9Vji7tO2EzRsG6aQOq/YMlDfs0NDTAKw="
         },
         "git_diff_unstaged": {
           "annotations": {
@@ -1812,10 +1826,12 @@
             "properties": {
               "context_lines": {
                 "default": 3,
+                "description": "Number of context lines to show around each change. Defaults to 3.",
                 "title": "Context Lines",
                 "type": "integer"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1826,7 +1842,7 @@
             "title": "diff_unstagedArguments",
             "type": "object"
           },
-          "integrity": "sha256-JuQyoGDdaPs8F8zDOgvDpyN75rIWYrp0odnj/LmEEzA="
+          "integrity": "sha256-No1C0BUCj2XcIp4m1biqZYiBDi4KOzo1/NH+6XCXMNE="
         },
         "git_log": {
           "annotations": {
@@ -1859,6 +1875,7 @@
                 "type": "integer"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               },
@@ -1882,7 +1899,7 @@
             "title": "logArguments",
             "type": "object"
           },
-          "integrity": "sha256-0NaxCtt01bKDYuJIsbgw3jt29Pb24MrrsJmyt8dpclM="
+          "integrity": "sha256-Nj4nuyDhGqeOpaF+AnGx88HGtSmNEtwi7/lQNIySHtA="
         },
         "git_merge": {
           "annotations": {
@@ -1901,6 +1918,7 @@
                 "type": "boolean"
               },
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               },
@@ -1917,7 +1935,7 @@
             "title": "mergeArguments",
             "type": "object"
           },
-          "integrity": "sha256-v14Vj+9C95vspsD1rKtuQi/HY+eMfhlab8zyjTpnn/4="
+          "integrity": "sha256-qIgH4pGl/NRmDH54jawlIGAI+ym6rs8pdFIdB1kqJUA="
         },
         "git_remote": {
           "annotations": {
@@ -1954,6 +1972,7 @@
           "inputSchema": {
             "properties": {
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -1964,7 +1983,7 @@
             "title": "resetArguments",
             "type": "object"
           },
-          "integrity": "sha256-4UfVMWzHPLf/fvElqtUBivcOTDE85r0ONf2Z7X7yJbQ="
+          "integrity": "sha256-rW6RvnF7+/7sUYq0A3PmOOYP63NS1g+KrnJKpAzSEBg="
         },
         "git_show": {
           "annotations": {
@@ -1977,10 +1996,12 @@
           "inputSchema": {
             "properties": {
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               },
               "revision": {
+                "description": "The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision",
                 "title": "Revision",
                 "type": "string"
               }
@@ -1992,7 +2013,7 @@
             "title": "showArguments",
             "type": "object"
           },
-          "integrity": "sha256-EF3wgt/E+HpGWILspIuZrtvWBKS4/G6nkc+IhtM+Wdw="
+          "integrity": "sha256-W+sFlQSafj9jIsNY6h/IPIhjchE3jSvLd1UYRtW+8sU="
         },
         "git_status": {
           "annotations": {
@@ -2005,6 +2026,7 @@
           "inputSchema": {
             "properties": {
               "repo_path": {
+                "description": "The path to the Git repository.",
                 "title": "Repo Path",
                 "type": "string"
               }
@@ -2015,22 +2037,22 @@
             "title": "statusArguments",
             "type": "object"
           },
-          "integrity": "sha256-o9chM6IO1n/PYCjUrhW2MR3wdMckj2y14JufVjk3vFg="
+          "integrity": "sha256-6U6vVOmIdqMGx5imwT8xk6q5H2JX33yNYWOhJD0E1f4="
         }
       },
       "transport": "stdio"
     },
     "memory": {
-      "integrity": "sha256-lKQH7Oa0EDWFMHFDq+uoE7w8rHD0mrtXpot7H9BQTbU=",
+      "integrity": "sha256-rLNRdvWkVe948n5Reolxt3ZTO8UnqINrYrZq42FSdF4=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-7t7Gwt7LTbYSaT1jtNXKnKEPAieo63qHKoHlfLcTmQroNZnOFpd/IpGN0milAmDdLOUBpesVmMzJhIwAipu8Ug==",
+        "integrity": "sha512-kASjiuDULfPlu6SWqJiE1jAdoRhV9eT0VVe+XK90+GubIjR66/l+pf6ShBzLpZMxLGA/K33b0nePeQ0iOqMmJQ==",
         "name": "@modelcontextprotocol/server-memory",
-        "version": "2.2.2"
+        "version": "2.2.3"
       },
       "serverInfo": {
         "name": "memory-server",
-        "version": "2.2.2"
+        "version": "2.2.3"
       },
       "source": {
         "args": [
@@ -2217,7 +2239,7 @@
             "openWorldHint": false,
             "readOnlyHint": false
           },
-          "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+          "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice. A relation already in the graph, or that repeats an earlier relation in the same call, is skipped; the result lists the skipped relations in `skipped`.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -2253,12 +2275,38 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-yuYXBXqn2Td12PV8eozjJc6qAssTqpxor85N3NmcMCY=",
+          "integrity": "sha256-0HFjXMtyTSlcIGC4aa7H4DHTlOMvaWh8ksOi1uwwjSI=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
             "properties": {
               "relations": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {
+                      "description": "The name of the entity where the relation starts",
+                      "type": "string"
+                    },
+                    "relationType": {
+                      "description": "The type of the relation",
+                      "type": "string"
+                    },
+                    "to": {
+                      "description": "The name of the entity where the relation ends",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "relationType",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "skipped": {
                 "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -3733,13 +3781,13 @@
       "integrity": "sha256-IuMj9Wf//QHGIVRzS4VnGvO+jqh+us2NfpHHJ8xIqTE=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-Tv3AniI/gc+X2J4YjJmZ0BCP/82clUTvOt7Z9z8PWHEdE4/123iHUyJJk0dRMCE/mlskmOuBAgHv+pDq6KvBDA==",
+        "integrity": "sha512-dO/PIoTN3gVmxEerEJ8MVoOhwkFNirzu0OUSdnL2ICBDyysyt83y/3RyRBYpIXpKsAO2dZ0k59UQ5ujYMqV7DQ==",
         "name": "@modelcontextprotocol/server-sequential-thinking",
-        "version": "2.2.0"
+        "version": "2.2.1"
       },
       "serverInfo": {
         "name": "sequential-thinking-server",
-        "version": "2.2.0"
+        "version": "2.2.1"
       },
       "source": {
         "args": [
@@ -3864,14 +3912,14 @@
       "integrity": "sha256-AkWVkFmoa9EqqTiwOvENa5fIhFK0SddJWogV5O5jEr8=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-LiZbLmgRMgwqUnnEq8vXGFC4QxDAK3OnC3TcOMTnEnM=",
+        "integrity": "sha256-nmq+kYWXNEacGowJD/AvOrX6IQagBD5piZPKexqJ9OE=",
         "name": "mcp-server-time",
-        "version": "2026.11.27"
+        "version": "2026.12.5"
       },
       "prompts": {},
       "serverInfo": {
         "name": "mcp-time",
-        "version": "2026.11.27"
+        "version": "2026.12.5"
       },
       "source": {
         "args": [
