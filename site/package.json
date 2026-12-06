@@ -24,14 +24,14 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "1.20.16",
+    "@opennextjs/cloudflare": "1.20.18",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "eslint": "^10.14.0",
+    "eslint": "^10.15.0",
     "eslint-config-next": "16.4.6",
     "typescript": "^5.9.0",
-    "vitest": "^5.1.0",
-    "wrangler": "^4.160.1"
+    "vitest": "^5.1.1",
+    "wrangler": "^4.166.0"
   }
 }
