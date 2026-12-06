@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-05",
+  "lastChecked": "2026-12-06",
   "nights": [
     "2026-10-12",
     "2026-10-13",
@@ -54,37 +54,38 @@
     "2026-12-01",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
   "servers": [
     {
       "name": "context7",
       "status": "drift",
-      "version": "4.9.4"
+      "version": "4.9.6"
     },
     {
       "name": "everything",
-      "status": "drift",
+      "status": "ok",
       "version": "2.4.1"
     },
     {
       "name": "fetch",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.5"
     },
     {
       "name": "filesystem",
-      "status": "drift",
+      "status": "ok",
       "version": "2.4.2"
     },
     {
       "name": "git",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.5"
     },
     {
       "name": "memory",
-      "status": "drift",
+      "status": "ok",
       "version": "2.2.3"
     },
     {
@@ -94,17 +95,30 @@
     },
     {
       "name": "sequential-thinking",
-      "status": "drift",
+      "status": "ok",
       "version": "2.2.1"
     },
     {
       "name": "time",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.5"
     }
   ],
   "notChecked": [],
   "days": [
+    {
+      "date": "2026-12-06",
+      "changes": 2,
+      "bySeverity": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 1
+      },
+      "servers": [
+        "context7"
+      ]
+    },
     {
       "date": "2026-12-05",
       "changes": 43,
