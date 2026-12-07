@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "changes": 5,
+  "bySeverity": {
+    "critical": 0,
+    "high": 4,
+    "medium": 0,
+    "low": 1
+  },
+  "servers": [
+    "context7"
+  ],
+  "findings": [
+    {
+      "server": "context7",
+      "severity": "high",
+      "rule": "MK103",
+      "owasp": "MCP03_2025",
+      "kind": "server.instructions.changed"
+    },
+    {
+      "server": "context7",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "context7",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "context7",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "context7",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    }
+  ]
+}

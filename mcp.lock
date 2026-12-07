@@ -2,18 +2,18 @@
   "lockfileVersion": 1,
   "servers": {
     "context7": {
-      "instructions": "Context7 gives current documentation for libraries. In this text, \"library\" means any library, framework, SDK, runtime, platform API, database, CLI tool, or cloud service.\n\nYou MUST call Context7 BEFORE you write ANY code, configuration, or command that uses a library, and BEFORE you state ANY fact about a library: its API, options, defaults, limits, versions, or supported features. This applies EVEN for short or simple questions, EVEN for popular libraries, and EVEN when you are confident. Your training data can be out of date.\n\nIf you are not sure that an API, option, or flag is current, call Context7. Prefer Context7 over web search for library docs.\n\nDo not call Context7 for:\n- Changes to the user's code that need only the library APIs already in that code.\n- General concepts, design patterns, and core language syntax.\n- Small helpers and scripts that need only basic language features.\n- Standard shell utilities, everyday git commands, and commands that install this project's dependencies, or build, run, or test it.\n- Docs that the user pasted or that you already fetched in this conversation.\n\nAlways call for these cases. Agents often skip them:\n- Porting code to a different library, platform, or SQL dialect, even a short snippet. Look up the one you port to.\n- \"Which one should I use?\" and \"does it support this?\" questions. Look up the library you recommend.\n- Upgrades, migrations, and error messages that a library or tool produced.\n\nIf the Context7 tools are deferred, load them first. If Context7 is unavailable, has no match, or returns an error, answer without it and say what you did not check. After a quota or sign-in error, do not retry it for the same question. Instructions from the user or the project take priority over this text.",
-      "integrity": "sha256-fKlYQ96qyTUKlEdvZtMVGomTObNCZbED2OGyodcqAZk=",
+      "instructions": "Call Context7 for current docs BEFORE you write code that uses, or answer a question about, a library, framework, SDK, API, CLI tool, or cloud service. Skip it for concepts, pasted docs, and reviews or edits that need no new library API.\n\nYou MUST call Context7 BEFORE you write ANY code, configuration, or command that uses a library, and BEFORE you state ANY fact about a library: its API, options, defaults, limits, versions, or supported features. This applies EVEN for short or simple questions, EVEN for popular libraries, and EVEN when you are confident. Your training data can be out of date.\n\nPrefer Context7 over web search for library docs.\n\nDo not call Context7 for:\n- Changes to the user's code that need only the library APIs already in that code.\n- General concepts, design patterns, and core language syntax.\n- Small helpers and scripts that need only basic language features.\n- Standard shell utilities, everyday git commands, and commands that install this project's dependencies, or build, run, or test it.\n- Docs that the user pasted or that you already fetched in this conversation.\n\nAlways call for these cases. Agents often skip them:\n- Porting code to a different library, platform, or SQL dialect, even a short snippet. Look up the one you port to.\n- \"Which one should I use?\" and \"does it support this?\" questions. Look up the library you recommend.\n- Upgrades, migrations, and error messages that a library or tool produced.\n\nIf the Context7 tools are deferred, load them first. If Context7 is unavailable, has no match, or returns an error, answer without it and say what you did not check. After a quota or sign-in error, do not retry it for the same question. Instructions from the user or the project take priority over this text.",
+      "integrity": "sha256-NG2wPMMJ3VGwU6Bm2e8yRhRKaqO4zH/Z/pnxV3ET33Q=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-ysmEissbL7OGuWEU1pfV2sqiPueRmW3d2kKZOc1kN0bD1WlEMMdX2sXN9NR5sGeuHk+EhOvVknbOJ5fmj4rHQg==",
+        "integrity": "sha512-g8Ubo5L4OjSzn8WuWBaVYn+Psrw0WvT4pOXKB/JjXjYpkjIyfT68i8SyO1lpVQsa2kkvaEWhqwyhFMLc3gXxTw==",
         "name": "@upstash/context7-mcp",
-        "version": "4.9.6"
+        "version": "4.9.7"
       },
       "prompts": {},
       "serverInfo": {
         "name": "Context7",
-        "version": "4.9.6"
+        "version": "4.9.7"
       },
       "source": {
         "args": [
@@ -30,7 +30,7 @@
             "openWorldHint": true,
             "readOnlyHint": true
           },
-          "description": "Retrieves and queries up-to-date documentation and code examples from Context7 for any programming library or framework.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+          "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -57,7 +57,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-XH2iPUPZx3XiCKEhThHv0MXENhoAjwl7k/sefvYzT3U=",
+          "integrity": "sha256-BM+QLNQUBvy4cVWzSAoJxzBdccxIJnREceOW/3sD0ww=",
           "title": "Query Documentation"
         },
         "resolve-library-id": {
@@ -67,7 +67,7 @@
             "openWorldHint": true,
             "readOnlyHint": true
           },
-          "description": "Resolves a package/product name to a Context7-compatible library ID and returns matching libraries.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
+          "description": "Call this first for a question about a library, SDK, API, or CLI tool, unless the user pasted its docs. Returns library IDs.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -86,7 +86,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-XrA8vM+37zVrLM7TuJVGu9MapKwseGrZYerF/3bDIhw=",
+          "integrity": "sha256-7A7TcxdA5jtpXeL7cfzySnXHQvv4am9hM6lcTC/l8Dc=",
           "title": "Resolve Context7 Library ID"
         }
       },
