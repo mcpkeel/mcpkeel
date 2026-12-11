@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-11",
+  "changes": 21,
+  "bySeverity": {
+    "critical": 0,
+    "high": 12,
+    "medium": 5,
+    "low": 4
+  },
+  "servers": [
+    "fetch",
+    "filesystem",
+    "git",
+    "playwright"
+  ],
+  "findings": [
+    {
+      "server": "fetch",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "fetch",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK114",
+      "owasp": "MCP02_2025",
+      "kind": "tool.annotations.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK114",
+      "owasp": "MCP02_2025",
+      "kind": "tool.annotations.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "git",
+      "severity": "medium",
+      "rule": "MK121",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.schema.changed"
+    },
+    {
+      "server": "git",
+      "severity": "medium",
+      "rule": "MK121",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.schema.changed"
+    },
+    {
+      "server": "git",
+      "severity": "medium",
+      "rule": "MK121",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.schema.changed"
+    },
+    {
+      "server": "git",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    },
+    {
+      "server": "playwright",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "playwright",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "playwright",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "playwright",
+      "severity": "medium",
+      "rule": "MK117",
+      "owasp": "MCP02_2025",
+      "kind": "tool.param.added"
+    },
+    {
+      "server": "playwright",
+      "severity": "medium",
+      "rule": "MK117",
+      "owasp": "MCP02_2025",
+      "kind": "tool.param.added"
+    },
+    {
+      "server": "playwright",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    }
+  ]
+}

@@ -636,9 +636,9 @@
       "integrity": "sha256-fhWoEIaYVEXWiD5zW9TwvZgEPWuwY6Npx4IAcqEd7Kg=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-FohURFIvYuvk9iRbWjSGEMO2V5wVhvHZ5NZZUn4Pg+g=",
+        "integrity": "sha256-7LOP8XFKyhZ4t6XM2znL0+QotrTai7FPO7UOe5DiZQA=",
         "name": "mcp-server-fetch",
-        "version": "2026.12.5"
+        "version": "2026.12.11"
       },
       "prompts": {
         "fetch": {
@@ -655,7 +655,7 @@
       },
       "serverInfo": {
         "name": "mcp-fetch",
-        "version": "2026.12.5"
+        "version": "2026.12.11"
       },
       "source": {
         "args": [
@@ -726,13 +726,13 @@
       "integrity": "sha256-RRGu827smlPdVeF67IC4K+XKlFkL2nYKBrQbAH0l96w=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-ay4FUqWpBqhsLAFh+LZUvVHsEAEE/LJARkiZEa+lun59Mdz0D/ZTvLxIWpoz0y5zCpVPskaNAgaNDGzlu1Ccxw==",
+        "integrity": "sha512-g+5xMPY87CCmzLOiWkv5bL9P7cNLGrO51NErCtEGge7R4tsTqOlIWYUcYXV1SxfDdYpTLtqL2+SiWdrZXHlkVQ==",
         "name": "@modelcontextprotocol/server-filesystem",
-        "version": "2.4.2"
+        "version": "2.4.3"
       },
       "serverInfo": {
         "name": "secure-filesystem-server",
-        "version": "2.4.2"
+        "version": "2.4.3"
       },
       "source": {
         "args": [
@@ -1504,12 +1504,12 @@
     },
     "git": {
       "instructions": "This server is confined to the Git repository at /home/runner/work/mcpkeel/mcpkeel. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
-      "integrity": "sha256-sn15dN8HM+oex+8tycGOnIVUb7YG2O6EqE3MNu/4X8E=",
+      "integrity": "sha256-qapwq/JhEwzFiRJqhzzRHQQSc2KwJc8+33fOZNB96C0=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-SOzCOZOZpjTJuJ94fMwS7ZA8ha70G5EJsqojPeTV368=",
+        "integrity": "sha256-/+BSARWTWWOn2KoqZ/IfSfqV5zG64KEG6KV5Zbye6d4=",
         "name": "mcp-server-git",
-        "version": "2026.12.5"
+        "version": "2026.12.11"
       },
       "prompts": {
         "git_commit_message": {
@@ -1544,7 +1544,7 @@
       },
       "serverInfo": {
         "name": "mcp-git",
-        "version": "2026.12.5"
+        "version": "2026.12.11"
       },
       "source": {
         "args": [
@@ -1647,7 +1647,7 @@
         },
         "git_checkout": {
           "annotations": {
-            "destructiveHint": false,
+            "destructiveHint": true,
             "idempotentHint": false,
             "openWorldHint": false,
             "readOnlyHint": false
@@ -1673,7 +1673,7 @@
             "title": "checkoutArguments",
             "type": "object"
           },
-          "integrity": "sha256-SUfnpBI1opcJB2+yKJsgBjfVGUXLvYf2UDvlLUDN8u8="
+          "integrity": "sha256-20RPIqDYcxjMgdrnBkeK1DJoA3FhtMD6SwiksyRU/z0="
         },
         "git_commit": {
           "annotations": {
@@ -1760,7 +1760,8 @@
             "properties": {
               "context_lines": {
                 "default": 3,
-                "description": "Number of context lines to show around each change. Defaults to 3.",
+                "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
+                "minimum": 0,
                 "title": "Context Lines",
                 "type": "integer"
               },
@@ -1782,7 +1783,7 @@
             "title": "diffArguments",
             "type": "object"
           },
-          "integrity": "sha256-O/ee1TSELlgWoG7x61fDHojmsKW1msYns+DQLvBzpU0="
+          "integrity": "sha256-aQNbeifPrHWNvlV4ZaeVn1KtpwmmidxxilHl7Mhjn5Y="
         },
         "git_diff_staged": {
           "annotations": {
@@ -1796,7 +1797,8 @@
             "properties": {
               "context_lines": {
                 "default": 3,
-                "description": "Number of context lines to show around each change. Defaults to 3.",
+                "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
+                "minimum": 0,
                 "title": "Context Lines",
                 "type": "integer"
               },
@@ -1812,7 +1814,7 @@
             "title": "diff_stagedArguments",
             "type": "object"
           },
-          "integrity": "sha256-jgdso6xiKRF9Vji7tO2EzRsG6aQOq/YMlDfs0NDTAKw="
+          "integrity": "sha256-flaO6utoVAB+QX6nB00oDn6y8E+dyD8aXHm0G7MYLJk="
         },
         "git_diff_unstaged": {
           "annotations": {
@@ -1826,7 +1828,8 @@
             "properties": {
               "context_lines": {
                 "default": 3,
-                "description": "Number of context lines to show around each change. Defaults to 3.",
+                "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
+                "minimum": 0,
                 "title": "Context Lines",
                 "type": "integer"
               },
@@ -1842,7 +1845,7 @@
             "title": "diff_unstagedArguments",
             "type": "object"
           },
-          "integrity": "sha256-No1C0BUCj2XcIp4m1biqZYiBDi4KOzo1/NH+6XCXMNE="
+          "integrity": "sha256-xjNEBNgCCBaK3J5Ywe8opIT9y/1boBD/JUpKvwbxkl4="
         },
         "git_log": {
           "annotations": {
@@ -1903,12 +1906,12 @@
         },
         "git_merge": {
           "annotations": {
-            "destructiveHint": false,
+            "destructiveHint": true,
             "idempotentHint": true,
             "openWorldHint": false,
             "readOnlyHint": false
           },
-          "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, leaving the repository unchanged",
+          "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, restoring HEAD and the tracked files (as git merge --abort does)",
           "inputSchema": {
             "properties": {
               "fast_forward_only": {
@@ -1935,7 +1938,7 @@
             "title": "mergeArguments",
             "type": "object"
           },
-          "integrity": "sha256-qIgH4pGl/NRmDH54jawlIGAI+ym6rs8pdFIdB1kqJUA="
+          "integrity": "sha256-eBD4rn+7z0IL8w/sSHW+ID7xO9riOq/C9pQL8EmCtdU="
         },
         "git_remote": {
           "annotations": {
@@ -2829,16 +2832,16 @@
       "transport": "stdio"
     },
     "playwright": {
-      "integrity": "sha256-dv9mG53EPwnVQPnb5MGuO0GC0vQfeaVjYipwWpHvO/k=",
+      "integrity": "sha256-i2Aig+PGluCouIjez2s1q2W0YZvwJS/6Ce1vVl9kWos=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-4SL9OSINmik3+EObCYJIxH8BkhcqqGU6CM8XIgztW015iBVR9WR6Q0xF180Ery+xuEVyyK5r6nC2bOg3zjgCoA==",
+        "integrity": "sha512-ivU11P0el3ZO0LcZtOT/4H0bhJ6fKqQvDZqz1GvMDbUeFxHlW4f2Y6ufJuxXWqcHfNfo6ihYHhiXyjL0ZbcO+Q==",
         "name": "@playwright/mcp",
-        "version": "0.0.86"
+        "version": "0.0.87"
       },
       "serverInfo": {
         "name": "Playwright",
-        "version": "1.66.0-alpha-2026-11-18"
+        "version": "1.66.0-alpha-2026-12-10"
       },
       "source": {
         "args": [
@@ -2926,7 +2929,7 @@
             "readOnlyHint": true,
             "title": "Get console messages"
           },
-          "description": "Returns all console messages",
+          "description": "Returns all console messages of the page and of its service workers",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -2956,7 +2959,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-UACQ/Gq/eF8El3Ot2u09oKzJdaGYAMEFtvKw61jN5a8="
+          "integrity": "sha256-OY/dSofVgSORVd7+Dfa7kFWQ8tav0P/bPAWvxqa9cLE="
         },
         "browser_drag": {
           "annotations": {
@@ -3152,6 +3155,15 @@
                 "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, result is returned as text.",
                 "type": "string"
               },
+              "format": {
+                "description": "Result format: \"json\" uses JSON.stringify, \"string\" uses String, and \"default\" (the default) uses JSON for JSON-compatible values and JavaScript inspection otherwise. Applies to both inline and file results, regardless of filename extension.",
+                "enum": [
+                  "json",
+                  "string",
+                  "default"
+                ],
+                "type": "string"
+              },
               "function": {
                 "description": "() => { /* code */ } or (element) => { /* code */ } when element is provided",
                 "type": "string"
@@ -3166,7 +3178,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-Cqc+dt93GPoF5i8CCLhoCPZc7EhaI23fcjN/wOuptLw="
+          "integrity": "sha256-6T3XJCJcNZu0ZdDBop7pPE6BolYrIyhM3ejrD4J3bKg="
         },
         "browser_file_upload": {
           "annotations": {
@@ -3431,7 +3443,7 @@
             "readOnlyHint": true,
             "title": "List network requests"
           },
-          "description": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+          "description": "Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -3459,7 +3471,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-ZQrMXe6U6dSRRx8BO+P0TnvIiUrKC2GNkinAuiTii0E="
+          "integrity": "sha256-2AOLQzh243TfKuyGuTpYVMx56J+TYWm2obTF0yZUGII="
         },
         "browser_press_key": {
           "annotations": {
@@ -3674,6 +3686,10 @@
                 "description": "When true, takes a screenshot of the full scrollable page, instead of the currently visible viewport. Cannot be used with element screenshots.",
                 "type": "boolean"
               },
+              "omitBackground": {
+                "description": "When true, hides the default white background, so that png and webp screenshots can be transparent. Does not remove CSS backgrounds. Not applicable to jpeg. Not supported in Firefox.",
+                "type": "boolean"
+              },
               "scale": {
                 "default": "css",
                 "description": "Image resolution scale. \"css\" produces a screenshot sized in CSS pixels (smaller, consistent across devices). \"device\" produces a high-resolution screenshot using device pixels (larger, accounts for the device pixel ratio). Default is css.",
@@ -3702,7 +3718,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-VvaNN+m8OW+HPSZe5mrD/BH9qHcrxkW/gBVKOuxVGPs="
+          "integrity": "sha256-eoOpUzjTDh/3jLOJWKs8buAHe9+W7xpSnrYm9ip8iU0="
         },
         "browser_type": {
           "annotations": {

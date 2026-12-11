@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-10",
+  "lastChecked": "2026-12-11",
   "nights": [
     "2026-10-12",
     "2026-10-13",
@@ -59,12 +59,13 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "servers": [
     {
       "name": "context7",
-      "status": "drift",
+      "status": "ok",
       "version": "4.9.9"
     },
     {
@@ -74,18 +75,18 @@
     },
     {
       "name": "fetch",
-      "status": "ok",
-      "version": "2026.12.5"
+      "status": "drift",
+      "version": "2026.12.11"
     },
     {
       "name": "filesystem",
-      "status": "ok",
-      "version": "2.4.2"
+      "status": "drift",
+      "version": "2.4.3"
     },
     {
       "name": "git",
-      "status": "ok",
-      "version": "2026.12.5"
+      "status": "drift",
+      "version": "2026.12.11"
     },
     {
       "name": "memory",
@@ -94,8 +95,8 @@
     },
     {
       "name": "playwright",
-      "status": "ok",
-      "version": "1.66.0-alpha-2026-11-18"
+      "status": "drift",
+      "version": "1.66.0-alpha-2026-12-10"
     },
     {
       "name": "sequential-thinking",
@@ -110,6 +111,22 @@
   ],
   "notChecked": [],
   "days": [
+    {
+      "date": "2026-12-11",
+      "changes": 21,
+      "bySeverity": {
+        "critical": 0,
+        "high": 12,
+        "medium": 5,
+        "low": 4
+      },
+      "servers": [
+        "fetch",
+        "filesystem",
+        "git",
+        "playwright"
+      ]
+    },
     {
       "date": "2026-12-10",
       "changes": 2,
