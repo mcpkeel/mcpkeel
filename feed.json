@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2026-12-16",
   "nights": [
     "2026-10-12",
     "2026-10-13",
@@ -63,13 +63,14 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-16"
   ],
   "servers": [
     {
       "name": "context7",
-      "status": "ok",
-      "version": "4.9.9"
+      "status": "drift",
+      "version": "4.9.11"
     },
     {
       "name": "everything",
@@ -114,6 +115,19 @@
   ],
   "notChecked": [],
   "days": [
+    {
+      "date": "2026-12-16",
+      "changes": 2,
+      "bySeverity": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 1
+      },
+      "servers": [
+        "context7"
+      ]
+    },
     {
       "date": "2026-12-11",
       "changes": 21,
