@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-17",
+  "lastChecked": "2026-12-18",
   "nights": [
     "2026-10-12",
     "2026-10-13",
@@ -65,57 +65,78 @@
     "2026-12-13",
     "2026-12-14",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "servers": [
     {
       "name": "context7",
-      "status": "drift",
+      "status": "ok",
       "version": "4.9.14"
     },
     {
       "name": "everything",
-      "status": "ok",
-      "version": "2.4.1"
+      "status": "drift",
+      "version": "2.5.0"
     },
     {
       "name": "fetch",
-      "status": "ok",
-      "version": "2026.12.11"
+      "status": "drift",
+      "version": "2026.12.18"
     },
     {
       "name": "filesystem",
-      "status": "ok",
-      "version": "2.4.3"
+      "status": "drift",
+      "version": "2.5.0"
     },
     {
       "name": "git",
-      "status": "ok",
-      "version": "2026.12.11"
+      "status": "drift",
+      "version": "2026.12.18"
     },
     {
       "name": "memory",
-      "status": "ok",
-      "version": "2.2.3"
+      "status": "drift",
+      "version": "2.2.4"
     },
     {
       "name": "playwright",
-      "status": "ok",
-      "version": "1.66.0-alpha-2026-12-10"
+      "status": "drift",
+      "version": "1.67.0-alpha-2026-12-17"
     },
     {
       "name": "sequential-thinking",
-      "status": "ok",
-      "version": "2.2.1"
+      "status": "drift",
+      "version": "2.2.2"
     },
     {
       "name": "time",
-      "status": "ok",
-      "version": "2026.12.5"
+      "status": "drift",
+      "version": "2026.12.18"
     }
   ],
   "notChecked": [],
   "days": [
+    {
+      "date": "2026-12-18",
+      "changes": 33,
+      "bySeverity": {
+        "critical": 0,
+        "high": 24,
+        "medium": 1,
+        "low": 8
+      },
+      "servers": [
+        "everything",
+        "fetch",
+        "filesystem",
+        "git",
+        "memory",
+        "playwright",
+        "sequential-thinking",
+        "time"
+      ]
+    },
     {
       "date": "2026-12-17",
       "changes": 2,

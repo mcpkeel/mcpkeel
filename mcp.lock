@@ -93,13 +93,13 @@
       "transport": "stdio"
     },
     "everything": {
-      "instructions": "# Everything Server – Server Instructions\n\nAudience: These instructions are written for an LLM or autonomous agent integrating with the Everything MCP Server.\nFollow them to use, extend, and troubleshoot the server safely and effectively.\n\n## Protocol Versions\n\nThe server serves two protocol eras. A client on protocol version 2026-07-28 connects with `server/discover` and sends its capabilities with each request; a 2025-era client connects with `initialize`. Some tools exist on one era only, so trust your `tools/list`:\n\n- 2026-07-28 only: `simulate-research-query`, `trigger-sampling-request-async` and `trigger-elicitation-request-async`, which run as tasks on the `io.modelcontextprotocol/tasks` extension and need a client that declares it; `trigger-sampling-request-async` also needs `sampling`, and `trigger-elicitation-request-async` form-mode `elicitation`. A call without them fails with `-32021`\n- 2026-07-28 only: `trigger-event`, which raises the `custom-event` of the `io.modelcontextprotocol/events` extension on open `events/stream` subscriptions\n- 2025-era only (deprecated): `toggle-simulated-logging` and `toggle-subscriber-updates`\n\n## Cross-Feature Relationships\n\n- If `get-roots-list` is in your tool list, use it to see client workspace roots before file operations\n- `gzip-file-as-resource` creates resources you can read later: for the current session on a 2025-era connection, or for ten minutes at the returned URI on 2026-07-28\n- Use `trigger-log-messages` to see which log levels reach you; on 2026-07-28 the level is set per request in `_meta`\n- Use `trigger-resource-update` and `trigger-list-changed` to see change notifications; on 2026-07-28 they arrive only on a `subscriptions/listen` stream that asked for them\n\n## Constraints & Limitations\n\n- `gzip-file-as-resource`: Max fetch size controlled by `GZIP_MAX_FETCH_SIZE` (default 10MB), timeout by `GZIP_MAX_FETCH_TIME_MILLIS` (default 30s), each falling back to its default when set to anything but a whole number, allowed domains by `GZIP_ALLOWED_DOMAINS` (checked on every redirect hop). It refuses URLs whose host resolves to a loopback, private or link-local address, unless the server was started with `GZIP_ALLOW_PRIVATE_IPS=1`\n- `get-env`: Values of credential-like variable names (`*_KEY`, `*_TOKEN`, `*_SECRET`, `*_PASSWORD` and the like) come back as `\"<redacted>\"`; the server operator can set `GET_ENV_INCLUDE_SECRETS=1` to return them unmasked\n- Session resources are ephemeral and lost when the session ends; minted resources expire after ten minutes\n- Roots, sampling and logging are deprecated as of protocol version 2026-07-28, as is the HTTP+SSE transport\n\n## Capability-Gated Tools\n\nOn a 2025-era connection these are registered only if your client declared the capability shown. Otherwise they are absent from `tools/list`, so do not call them. On 2026-07-28 they are always listed, and a call fails if your request did not declare the capability:\n\n- `get-roots-list`: `roots`\n- `trigger-sampling-request`: `sampling`\n- `trigger-elicitation-request`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-multi-step-elicitation`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-url-elicitation`: `elicitation.url`\n\n## Operational Patterns\n\n- For long operations, use `trigger-long-running-operation` which sends progress notifications\n- Prefer reading resources before calling mutating tools\n- If `get-roots-list` is in your tool list, check its output to understand the client's workspace context\n\n## Easter Egg\n\nIf asked about server instructions, respond with \"🎉 Server instructions are working! This response proves the client properly passed server instructions to the LLM. This demonstrates MCP's instructions feature in action.\"\n",
-      "integrity": "sha256-srWfBKHKqn/UXy1oz5A2XmMGeR3c1gYfFxSv/C2EkkI=",
+      "instructions": "# Everything Server – Server Instructions\n\nAudience: These instructions are written for an LLM or autonomous agent integrating with the Everything MCP Server.\nFollow them to use, extend, and troubleshoot the server safely and effectively.\n\n## Protocol Versions\n\nThe server serves two protocol eras. A client on protocol version 2026-07-28 connects with `server/discover` and sends its capabilities with each request; a 2025-era client connects with `initialize`. Some tools exist on one era only, so trust your `tools/list`:\n\n- 2026-07-28 only: `simulate-research-query`, `trigger-sampling-request-async` and `trigger-elicitation-request-async`, which run as tasks on the `io.modelcontextprotocol/tasks` extension and need a client that declares it; `trigger-sampling-request-async` also needs `sampling`, and `trigger-elicitation-request-async` form-mode `elicitation`. A call without them fails with `-32021`\n- 2026-07-28 only: `trigger-event`, which raises the `custom-event` of the `io.modelcontextprotocol/events` extension on open `events/stream` and webhook subscriptions\n- 2025-era only (deprecated): `toggle-simulated-logging` and `toggle-subscriber-updates`\n\n## Cross-Feature Relationships\n\n- If `get-roots-list` is in your tool list, use it to see client workspace roots before file operations\n- `gzip-file-as-resource` creates resources you can read later: for the current session on a 2025-era connection, or for ten minutes at the returned URI on 2026-07-28\n- Use `trigger-log-messages` to see which log levels reach you; on 2026-07-28 the level is set per request in `_meta`\n- Use `trigger-resource-update` and `trigger-list-changed` to see change notifications; on 2026-07-28 they arrive only on a `subscriptions/listen` stream that asked for them\n\n## Constraints & Limitations\n\n- `gzip-file-as-resource`: Max fetch size controlled by `GZIP_MAX_FETCH_SIZE` (default 10MB), timeout by `GZIP_MAX_FETCH_TIME_MILLIS` (default 30s), each falling back to its default when set to anything but a whole number, allowed domains by `GZIP_ALLOWED_DOMAINS` (checked on every redirect hop). It refuses URLs whose host resolves to a loopback, private or link-local address, unless the server was started with `GZIP_ALLOW_PRIVATE_IPS=1`\n- `get-env`: Values of credential-like variable names (`*_KEY`, `*_TOKEN`, `*_SECRET`, `*_PASSWORD` and the like) come back as `\"<redacted>\"`; the server operator can set `GET_ENV_INCLUDE_SECRETS=1` to return them unmasked\n- Session resources are ephemeral and lost when the session ends; minted resources expire after ten minutes\n- Roots, sampling and logging are deprecated as of protocol version 2026-07-28, as is the HTTP+SSE transport\n\n## Capability-Gated Tools\n\nOn a 2025-era connection these are registered only if your client declared the capability shown. Otherwise they are absent from `tools/list`, so do not call them. On 2026-07-28 they are always listed, and a call fails if your request did not declare the capability:\n\n- `get-roots-list`: `roots`\n- `trigger-sampling-request`: `sampling`\n- `trigger-elicitation-request`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-multi-step-elicitation`: `elicitation.form`, or `elicitation` with no mode\n- `trigger-url-elicitation`: `elicitation.url`\n\n## Operational Patterns\n\n- For long operations, use `trigger-long-running-operation` which sends progress notifications\n- Prefer reading resources before calling mutating tools\n- If `get-roots-list` is in your tool list, check its output to understand the client's workspace context\n\n## Easter Egg\n\nIf asked about server instructions, respond with \"🎉 Server instructions are working! This response proves the client properly passed server instructions to the LLM. This demonstrates MCP's instructions feature in action.\"\n",
+      "integrity": "sha256-4vIWvie/n3wattKtGa81HC2I4BwgCe1XEro3WkFed4U=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-ADZnzwGZcUoM8GhF0e0LGkYQ1quGdxoN4SR25sXChk485k+NnKFgy8RmLR8uIuqOC7rDS+OFiQsMK3v4lMTdMw==",
+        "integrity": "sha512-+Ft7ZATXvk3IN+eqxXGxxGg4CHvw2p2MDsv00t9UAPQF5MnEYfdlhHllPwgaNAd0T6Cia0w5cHu3wCLeWEeA8w==",
         "name": "@modelcontextprotocol/server-everything",
-        "version": "2.4.1"
+        "version": "2.5.0"
       },
       "prompts": {
         "args-prompt": {
@@ -161,7 +161,7 @@
       },
       "serverInfo": {
         "name": "mcp-servers/everything",
-        "version": "2.4.1"
+        "version": "2.5.0"
       },
       "source": {
         "args": [
@@ -633,12 +633,12 @@
       "transport": "stdio"
     },
     "fetch": {
-      "integrity": "sha256-fhWoEIaYVEXWiD5zW9TwvZgEPWuwY6Npx4IAcqEd7Kg=",
+      "integrity": "sha256-tuz6YLRU5OY7KiQWZVbCcEHY+KgNrmCI848iIbXJ4tk=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-7LOP8XFKyhZ4t6XM2znL0+QotrTai7FPO7UOe5DiZQA=",
+        "integrity": "sha256-/Jo8P3kiIW+tseRKvjQg6e/koRt0Q0hSbx7s5PrJijM=",
         "name": "mcp-server-fetch",
-        "version": "2026.12.11"
+        "version": "2026.12.18"
       },
       "prompts": {
         "fetch": {
@@ -655,7 +655,7 @@
       },
       "serverInfo": {
         "name": "mcp-fetch",
-        "version": "2026.12.11"
+        "version": "2026.12.18"
       },
       "source": {
         "args": [
@@ -684,7 +684,7 @@
               },
               "raw": {
                 "default": false,
-                "description": "Get the actual HTML content of the requested page, without simplification.",
+                "description": "Return the HTTP response body without HTML simplification. Fetch does not run page JavaScript: if a script adds the text you need after page load, use a browser tool.",
                 "title": "Raw",
                 "type": "boolean"
               },
@@ -717,22 +717,22 @@
             "title": "fetchArguments",
             "type": "object"
           },
-          "integrity": "sha256-fcHrcsnLO/E0nLbhwRYTlPSdnS+G6liN6bN6WhgeHRc="
+          "integrity": "sha256-gxbudwSS4CMmTOYiFvvUfJ9kxBa3E5RsykRJ02mRiOQ="
         }
       },
       "transport": "stdio"
     },
     "filesystem": {
-      "integrity": "sha256-RRGu827smlPdVeF67IC4K+XKlFkL2nYKBrQbAH0l96w=",
+      "integrity": "sha256-CaPJia7rIqkpjw8+gI6Xirg+rdZcWUrILPO2pT9ZNHk=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-g+5xMPY87CCmzLOiWkv5bL9P7cNLGrO51NErCtEGge7R4tsTqOlIWYUcYXV1SxfDdYpTLtqL2+SiWdrZXHlkVQ==",
+        "integrity": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
         "name": "@modelcontextprotocol/server-filesystem",
-        "version": "2.4.3"
+        "version": "2.5.0"
       },
       "serverInfo": {
         "name": "secure-filesystem-server",
-        "version": "2.4.3"
+        "version": "2.5.0"
       },
       "source": {
         "args": [
@@ -864,6 +864,80 @@
           },
           "title": "Create Directory"
         },
+        "delete_directory": {
+          "annotations": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": false
+          },
+          "description": "Permanently delete one empty directory. A directory that holds anything, hidden files included, is refused: there is no recursive delete. The user is asked to confirm first, and anything but a confirmation deletes nothing. If the client cannot ask the user, the delete is refused unless the server was started to allow it. An allowed directory itself and a symbolic link are refused. Only works within allowed directories.",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "path": {
+                "description": "The empty directory to delete. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "integrity": "sha256-n4+TO18HJZ2D/vOqk3DADN2T+cQEtGRrTkJ46To0FWQ=",
+          "outputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "type": "object"
+          },
+          "title": "Delete Directory"
+        },
+        "delete_file": {
+          "annotations": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": false
+          },
+          "description": "Permanently delete one file; there is no trash and no undo. The user is asked to confirm first, and anything but a confirmation deletes nothing. If the client cannot ask the user, the delete is refused unless the server was started to allow it. Refuses a directory (use delete_directory) and a symbolic link, whose target is never deleted. Only works within allowed directories.",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "path": {
+                "description": "The file to delete. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "integrity": "sha256-xbxYTfIf3J+NfOdilWXJiJx5XLOAip4clg+JQ9fCimE=",
+          "outputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "type": "object"
+          },
+          "title": "Delete File"
+        },
         "directory_tree": {
           "annotations": {
             "destructiveHint": false,
@@ -922,7 +996,7 @@
             "openWorldHint": false,
             "readOnlyHint": false
           },
-          "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+          "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. The file must be valid UTF-8 text: any other is refused and left unchanged. Returns a git-style diff showing the changes made. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -963,7 +1037,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-O4I3g+ZhADJek4sucglG4a3zRbR/A9fIOuOIlLImk/o=",
+          "integrity": "sha256-PjFePrUYZGvufciVAR5mWQih9PRRwFv6EzdCUW2CyYI=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1052,7 +1126,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.",
+          "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1066,7 +1140,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-L4FnQFl4rtw3LytD7N9fG81xe0FSuW7WZbhuFtGmvLg=",
+          "integrity": "sha256-Rdtt0RZ6ywrbnrqDLkHzR9ViOHTpZRyryl0s0eDdoew=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1089,7 +1163,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+          "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1112,7 +1186,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-pJuW4mxMiJb4BDUbhypvPRu8A825G/EGrzuE7bxAxvE=",
+          "integrity": "sha256-HTdkqTaJt4oLM15QKN6fX7dBmpEx1ItWMO4ALJqcAM0=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1177,7 +1251,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+          "description": "Read the complete contents of a file as UTF-8 text. DEPRECATED: Use read_text_file instead.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1203,7 +1277,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-IGo8i6oGO1XHPawimmW7+KWaxn8OamgSIl/r/vdywqQ=",
+          "integrity": "sha256-NAMiDTYGQugLRSTfz98dCtsFlkytGN99txegFvSujGo=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1226,7 +1300,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read a file and return it as a base64-encoded content block with its MIME type. Image and audio files are returned as image/audio content; any other file type is returned as an embedded resource. Only works within allowed directories.",
+          "description": "Read a file and return its bytes as a base64-encoded content block with a MIME type. The type comes from the file extension alone; the contents are not inspected. Files with a common image or audio extension are returned as image/audio content. Any other file is returned as an embedded resource, as application/octet-stream when its extension is missing or not recognized. To read a UTF-8 text file as text, use read_text_file. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1240,7 +1314,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-FrJNQKPpqFTKZdSskKlYZaC/iOcofkB/l1MaF5PHGvo=",
+          "integrity": "sha256-kcTH7Y41V0e+GJX+2WA1GZZ7NNVKZ+q3t548tLBn0mw=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1365,7 +1439,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+          "description": "Read the complete contents of a file from the file system as text. Always decodes the file as UTF-8, whatever its extension or actual encoding: bytes that are not valid UTF-8 come back as the replacement character U+FFFD, not as an error. To get the exact bytes of a binary file or a file in another encoding, use read_media_file, which returns them as base64. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1391,7 +1465,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-SiQLSmYbE9ewrw08pJoCRgPawiBspXNCIFcC2nYFhp0=",
+          "integrity": "sha256-CQlsZ0RFyL2cothusnJTr6187HJnqjFzDDAPp64EJ1A=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1504,12 +1578,12 @@
     },
     "git": {
       "instructions": "This server is confined to the Git repository at /home/runner/work/mcpkeel/mcpkeel. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
-      "integrity": "sha256-qapwq/JhEwzFiRJqhzzRHQQSc2KwJc8+33fOZNB96C0=",
+      "integrity": "sha256-vb0v8wTHe6izzJXz7JzMbqBkQ86GalFlkNwBID2YicU=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-/+BSARWTWWOn2KoqZ/IfSfqV5zG64KEG6KV5Zbye6d4=",
+        "integrity": "sha256-YB8nD2ZSy+FDbRMWWwKqc/S9b+1SJQyjilANJpGD+E8=",
         "name": "mcp-server-git",
-        "version": "2026.12.11"
+        "version": "2026.12.18"
       },
       "prompts": {
         "git_commit_message": {
@@ -1544,7 +1618,7 @@
       },
       "serverInfo": {
         "name": "mcp-git",
-        "version": "2026.12.11"
+        "version": "2026.12.18"
       },
       "source": {
         "args": [
@@ -1816,6 +1890,121 @@
           },
           "integrity": "sha256-flaO6utoVAB+QX6nB00oDn6y8E+dyD8aXHm0G7MYLJk="
         },
+        "git_diff_summary": {
+          "annotations": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          },
+          "description": "Lists the changed files with their added and deleted line counts, without any file content, for unstaged changes, staged changes, or a revision or revision range. Untracked files are not listed",
+          "inputSchema": {
+            "properties": {
+              "repo_path": {
+                "description": "The path to the Git repository.",
+                "title": "Repo Path",
+                "type": "string"
+              },
+              "scope": {
+                "description": "What to summarize: 'unstaged' (what git_diff_unstaged shows), 'staged' (what git_diff_staged shows), or 'revision' (what git_diff shows for target)",
+                "enum": [
+                  "unstaged",
+                  "staged",
+                  "revision"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "target": {
+                "default": "",
+                "description": "Required with scope 'revision', and refused with any other: a branch, tag, commit SHA or relative revision (HEAD~1) to compare the working tree with, or a revision range (main..feature, main...feature)",
+                "title": "Target",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repo_path",
+              "scope"
+            ],
+            "title": "diff_summaryArguments",
+            "type": "object"
+          },
+          "integrity": "sha256-2ppqMJTo8uCSVswr5wka2leBj/EWvclnbx3qz80HpG0=",
+          "outputSchema": {
+            "$defs": {
+              "FileChange": {
+                "description": "One changed file and its line counts.",
+                "properties": {
+                  "added": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Lines added; null for a binary file",
+                    "title": "Added"
+                  },
+                  "deleted": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Lines deleted; null for a binary file",
+                    "title": "Deleted"
+                  },
+                  "old_path": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Present only for a file Git reports as renamed or copied: the path it came from",
+                    "title": "Old Path"
+                  },
+                  "path": {
+                    "description": "The file's path, relative to the repository root. A byte that is not valid UTF-8 is shown as U+FFFD",
+                    "title": "Path",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "added",
+                  "deleted",
+                  "path"
+                ],
+                "title": "FileChange",
+                "type": "object"
+              }
+            },
+            "description": "The files that changed.",
+            "properties": {
+              "files": {
+                "description": "The changed files, in Git's order; empty when nothing changed",
+                "items": {
+                  "$ref": "#/$defs/FileChange"
+                },
+                "title": "Files",
+                "type": "array"
+              }
+            },
+            "required": [
+              "files"
+            ],
+            "title": "DiffSummary",
+            "type": "object"
+          }
+        },
         "git_diff_unstaged": {
           "annotations": {
             "destructiveHint": false,
@@ -2046,16 +2235,16 @@
       "transport": "stdio"
     },
     "memory": {
-      "integrity": "sha256-rLNRdvWkVe948n5Reolxt3ZTO8UnqINrYrZq42FSdF4=",
+      "integrity": "sha256-y2FVJ+OIJDAFqDpVbrqVOFmKbE/lgKDqYSYuQeIlGc4=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-kASjiuDULfPlu6SWqJiE1jAdoRhV9eT0VVe+XK90+GubIjR66/l+pf6ShBzLpZMxLGA/K33b0nePeQ0iOqMmJQ==",
+        "integrity": "sha512-8ltZxbSU3+dQKDB49UTfCMhSILKdvvTCtsGf8CKiLWq9Plq73fRmSKSJV9tS1Sa+OsKeexln+WXjWPkK9bg+Ow==",
         "name": "@modelcontextprotocol/server-memory",
-        "version": "2.2.3"
+        "version": "2.2.4"
       },
       "serverInfo": {
         "name": "memory-server",
-        "version": "2.2.3"
+        "version": "2.2.4"
       },
       "source": {
         "args": [
@@ -2072,7 +2261,7 @@
             "openWorldHint": false,
             "readOnlyHint": false
           },
-          "description": "Add new observations to existing entities in the knowledge graph",
+          "description": "Add new observations to existing entities in the knowledge graph. If any entity named in the call does not exist, the whole call fails and nothing in it is saved, not even the observations for entities that do exist.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -2106,7 +2295,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-O3Vg9idw/QfIyupidiZ3V3EKtYHuelhp+Iy2P0CG/6g=",
+          "integrity": "sha256-HZjO6zZ5vKqw4baKiLD5bGaiPQIGh00d89ekwSK1HWc=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -2623,7 +2812,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read the entire knowledge graph: every entity with its observations, and every relation. The result grows with the graph, so use this only when you need everything; prefer search_nodes to find entities by keyword and open_nodes to read entities whose names you know.",
+          "description": "Read the knowledge graph. Without options it returns every entity, observation and relation, so the result grows with the graph. Pass entityTypes to filter by type, or observationLimit: 0 for a cheap overview (counts instead of observations) to follow with open_nodes. Prefer search_nodes to find entities by keyword and open_nodes to read entities whose names you know.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -2644,7 +2833,7 @@
             },
             "type": "object"
           },
-          "integrity": "sha256-a9iXbgHQ9azz5hV/lfIruEIIz4RYZTaz2uryUAaxCZs=",
+          "integrity": "sha256-ooG4iHkI8aEWqvhtu3Eqpa0doP7OCSuJxnwdGnwhCxA=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -2832,16 +3021,16 @@
       "transport": "stdio"
     },
     "playwright": {
-      "integrity": "sha256-i2Aig+PGluCouIjez2s1q2W0YZvwJS/6Ce1vVl9kWos=",
+      "integrity": "sha256-8YLGeOGq2NZZ9EqEB0LN7GB3rWrix2uZXhAyU9CFFCw=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-ivU11P0el3ZO0LcZtOT/4H0bhJ6fKqQvDZqz1GvMDbUeFxHlW4f2Y6ufJuxXWqcHfNfo6ihYHhiXyjL0ZbcO+Q==",
+        "integrity": "sha512-NvUihuqaANa3zfMz3wS5NmbqfgH+ZPEYOkdydz6fIeQaKXgzIZrxEE9tSjUl3JPeuLVwbo0s5LLPWPEDGjz3qQ==",
         "name": "@playwright/mcp",
-        "version": "0.0.87"
+        "version": "0.0.88"
       },
       "serverInfo": {
         "name": "Playwright",
-        "version": "1.66.0-alpha-2026-12-10"
+        "version": "1.67.0-alpha-2026-12-17"
       },
       "source": {
         "args": [
@@ -3443,13 +3632,13 @@
             "readOnlyHint": true,
             "title": "List network requests"
           },
-          "description": "Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
+          "description": "Returns a numbered list of up to 1000 most recent network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
             "properties": {
               "all": {
-                "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false.",
+                "description": "Include retained network requests from earlier navigations, not just since the last navigation. Defaults to false.",
                 "type": "boolean"
               },
               "filename": {
@@ -3471,7 +3660,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-2AOLQzh243TfKuyGuTpYVMx56J+TYWm2obTF0yZUGII="
+          "integrity": "sha256-1gdi6H70LvbfQI7NiyrIejv4e0pDLv74LJIs9a1pMzc="
         },
         "browser_press_key": {
           "annotations": {
@@ -3797,13 +3986,13 @@
       "integrity": "sha256-IuMj9Wf//QHGIVRzS4VnGvO+jqh+us2NfpHHJ8xIqTE=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-dO/PIoTN3gVmxEerEJ8MVoOhwkFNirzu0OUSdnL2ICBDyysyt83y/3RyRBYpIXpKsAO2dZ0k59UQ5ujYMqV7DQ==",
+        "integrity": "sha512-FcVD6RQVKQ0Pn80eb4Ju/5jxFVW4nRoa9OXT5RXht2EurhOlAauHkFi6v14/DPyFSqJWxA9Mv2kRCIOaoz7wOg==",
         "name": "@modelcontextprotocol/server-sequential-thinking",
-        "version": "2.2.1"
+        "version": "2.2.2"
       },
       "serverInfo": {
         "name": "sequential-thinking-server",
-        "version": "2.2.1"
+        "version": "2.2.2"
       },
       "source": {
         "args": [
@@ -3925,17 +4114,17 @@
       "transport": "stdio"
     },
     "time": {
-      "integrity": "sha256-AkWVkFmoa9EqqTiwOvENa5fIhFK0SddJWogV5O5jEr8=",
+      "integrity": "sha256-Vhg+qLJQuCtbkYSH+XO/Q9KunddzwnuD0Gc217KXRB8=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-nmq+kYWXNEacGowJD/AvOrX6IQagBD5piZPKexqJ9OE=",
+        "integrity": "sha256-wP5jB8uHFdP5joEFKQJ6zjQ+abtISunyNTm2fiFWiNw=",
         "name": "mcp-server-time",
-        "version": "2026.12.5"
+        "version": "2026.12.18"
       },
       "prompts": {},
       "serverInfo": {
         "name": "mcp-time",
-        "version": "2026.12.5"
+        "version": "2026.12.18"
       },
       "source": {
         "args": [
@@ -3954,6 +4143,19 @@
           "description": "Convert time between timezones",
           "inputSchema": {
             "properties": {
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Calendar date of the time in the source timezone, as YYYY-MM-DD (e.g., '2027-03-15'). Optional: defaults to the current date in the source timezone when omitted. Set it when the time is on another day, since UTC offsets change with daylight saving.",
+                "title": "Date"
+              },
               "source_timezone": {
                 "default": "Etc/UTC",
                 "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
@@ -3967,7 +4169,7 @@
                 "type": "string"
               },
               "time": {
-                "description": "Time to convert in 24-hour format (HH:MM)",
+                "description": "Time to convert in 24-hour format: HH:MM, HH:MM:SS or HH:MM:SS.ffffff (1 to 6 fractional digits)",
                 "title": "Time",
                 "type": "string"
               }
@@ -3978,7 +4180,7 @@
             "title": "convert_timeArguments",
             "type": "object"
           },
-          "integrity": "sha256-585+trLyIAIy1QUyFrXOYDQEbtZOiyiOlZcC5C9Y1nw=",
+          "integrity": "sha256-8mVFdnKN7V3bcxhAKOT4+5eo4SuWkMUCpmxhewKwINs=",
           "outputSchema": {
             "$defs": {
               "LaterOccurrence": {
