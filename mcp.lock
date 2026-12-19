@@ -6,14 +6,14 @@
       "integrity": "sha256-NG2wPMMJ3VGwU6Bm2e8yRhRKaqO4zH/Z/pnxV3ET33Q=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-V2rC90bLUgcRCcgy7W6QLlAFypsKIY/LMzu3amKKHecqZnVSdn+VViiNSJhA48EnX57RJCZ6VDryH0v8RtF/0g==",
+        "integrity": "sha512-xRKsqgxQS2BAOXj4kD5rQUqnTYy9BzvdTHGF6umRQrabQGNHFLaKl5cbOumt/MoCQJUmTb5c9yChHb9mIOyEvQ==",
         "name": "@upstash/context7-mcp",
-        "version": "4.9.14"
+        "version": "4.9.15"
       },
       "prompts": {},
       "serverInfo": {
         "name": "Context7",
-        "version": "4.9.14"
+        "version": "4.9.15"
       },
       "source": {
         "args": [
@@ -633,7 +633,7 @@
       "transport": "stdio"
     },
     "fetch": {
-      "integrity": "sha256-tuz6YLRU5OY7KiQWZVbCcEHY+KgNrmCI848iIbXJ4tk=",
+      "integrity": "sha256-NduMY/5VtQASGkSC0cOtJOqPrVeWw1ZvJ232DOpvXr8=",
       "package": {
         "ecosystem": "pypi",
         "integrity": "sha256-/Jo8P3kiIW+tseRKvjQg6e/koRt0Q0hSbx7s5PrJijM=",
@@ -679,20 +679,17 @@
                 "description": "Maximum number of characters to return.",
                 "maximum": 999999,
                 "minimum": 1,
-                "title": "Max Length",
                 "type": "integer"
               },
               "raw": {
                 "default": false,
                 "description": "Return the HTTP response body without HTML simplification. Fetch does not run page JavaScript: if a script adds the text you need after page load, use a browser tool.",
-                "title": "Raw",
                 "type": "boolean"
               },
               "start_index": {
                 "default": 0,
                 "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required.",
                 "minimum": 0,
-                "title": "Start Index",
                 "type": "integer"
               },
               "timeout_ms": {
@@ -700,24 +697,21 @@
                 "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast.",
                 "maximum": 600000,
                 "minimum": 100,
-                "title": "Timeout Ms",
                 "type": "integer"
               },
               "url": {
                 "description": "URL to fetch",
                 "format": "uri",
                 "minLength": 1,
-                "title": "Url",
                 "type": "string"
               }
             },
             "required": [
               "url"
             ],
-            "title": "fetchArguments",
             "type": "object"
           },
-          "integrity": "sha256-gxbudwSS4CMmTOYiFvvUfJ9kxBa3E5RsykRJ02mRiOQ="
+          "integrity": "sha256-1RitTmT6ieScYjjqc2DW3s8xFl/zov1y18QtVA+jn+w="
         }
       },
       "transport": "stdio"
@@ -1578,7 +1572,7 @@
     },
     "git": {
       "instructions": "This server is confined to the Git repository at /home/runner/work/mcpkeel/mcpkeel. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
-      "integrity": "sha256-vb0v8wTHe6izzJXz7JzMbqBkQ86GalFlkNwBID2YicU=",
+      "integrity": "sha256-m1lnqqjMe6eHU/whl0H7NqxF6p8Fv4vArdLc4dEAl2s=",
       "package": {
         "ecosystem": "pypi",
         "integrity": "sha256-YB8nD2ZSy+FDbRMWWwKqc/S9b+1SJQyjilANJpGD+E8=",
@@ -1645,12 +1639,10 @@
                   "type": "string"
                 },
                 "minItems": 1,
-                "title": "Files",
                 "type": "array"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
@@ -1658,10 +1650,9 @@
               "files",
               "repo_path"
             ],
-            "title": "addArguments",
             "type": "object"
           },
-          "integrity": "sha256-axgtoACbR/PATH7NU7IBG6UkUfWf3RvtjroB3Jlvtu0="
+          "integrity": "sha256-p0CRoLoE19PBeZ/naUHp+5rg0scMNW59pI4lDJc3rKA="
         },
         "git_branch": {
           "annotations": {
@@ -1675,7 +1666,6 @@
             "properties": {
               "branch_type": {
                 "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
-                "title": "Branch Type",
                 "type": "string"
               },
               "contains": {
@@ -1688,8 +1678,7 @@
                   }
                 ],
                 "default": null,
-                "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified",
-                "title": "Contains"
+                "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified"
               },
               "not_contains": {
                 "anyOf": [
@@ -1701,12 +1690,10 @@
                   }
                 ],
                 "default": null,
-                "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified",
-                "title": "Not Contains"
+                "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
@@ -1714,10 +1701,9 @@
               "branch_type",
               "repo_path"
             ],
-            "title": "branchArguments",
             "type": "object"
           },
-          "integrity": "sha256-GS7Q/gAPEHwSlqCCPNby4KK9bFaYd5k6dyqix2TiWyo="
+          "integrity": "sha256-Fm6nzmVLs0KI5Lerx8OtOPCTep9MJD/4sTplt2elu2Y="
         },
         "git_checkout": {
           "annotations": {
@@ -1731,12 +1717,10 @@
             "properties": {
               "branch_name": {
                 "description": "The branch to switch to. A tag, commit SHA or remote-tracking branch is also accepted, and detaches HEAD",
-                "title": "Branch Name",
                 "type": "string"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
@@ -1744,10 +1728,9 @@
               "branch_name",
               "repo_path"
             ],
-            "title": "checkoutArguments",
             "type": "object"
           },
-          "integrity": "sha256-20RPIqDYcxjMgdrnBkeK1DJoA3FhtMD6SwiksyRU/z0="
+          "integrity": "sha256-bLHkA74FFDZ9WR77HsEvd9GJ2kgCNau3PaPXOEfFlSc="
         },
         "git_commit": {
           "annotations": {
@@ -1761,12 +1744,10 @@
             "properties": {
               "message": {
                 "description": "The commit message",
-                "title": "Message",
                 "type": "string"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
@@ -1774,10 +1755,9 @@
               "message",
               "repo_path"
             ],
-            "title": "commitArguments",
             "type": "object"
           },
-          "integrity": "sha256-MENO+T86vV4eOFyfJ5o+3q2RFGGGbzRYOOKlyMQs74Q="
+          "integrity": "sha256-2ToouxJpnB98vA+ze1bD+HSqRggGv3kWKq38MKk2Mis="
         },
         "git_create_branch": {
           "annotations": {
@@ -1799,17 +1779,14 @@
                   }
                 ],
                 "default": null,
-                "description": "Branch, tag or commit SHA to create the branch from. Defaults to the current branch, or to the current commit when HEAD is detached",
-                "title": "Base Branch"
+                "description": "Branch, tag or commit SHA to create the branch from. Defaults to the current branch, or to the current commit when HEAD is detached"
               },
               "branch_name": {
                 "description": "The name of the new branch to create",
-                "title": "Branch Name",
                 "type": "string"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
@@ -1817,10 +1794,9 @@
               "branch_name",
               "repo_path"
             ],
-            "title": "create_branchArguments",
             "type": "object"
           },
-          "integrity": "sha256-ue4ueMrv8yZH/ZKfj0T66NymsQdSU181iyZ4P28PsL8="
+          "integrity": "sha256-LU5uAOA852rS2Usf4J20oTz9AbThhzgsfwRtgPBUB0E="
         },
         "git_diff": {
           "annotations": {
@@ -1836,17 +1812,14 @@
                 "default": 3,
                 "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
                 "minimum": 0,
-                "title": "Context Lines",
                 "type": "integer"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               },
               "target": {
                 "description": "A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between",
-                "title": "Target",
                 "type": "string"
               }
             },
@@ -1854,10 +1827,9 @@
               "repo_path",
               "target"
             ],
-            "title": "diffArguments",
             "type": "object"
           },
-          "integrity": "sha256-aQNbeifPrHWNvlV4ZaeVn1KtpwmmidxxilHl7Mhjn5Y="
+          "integrity": "sha256-eh9fUagBtW3h3YcQz61uaqZXEe+ac+qdR5g2IQ0Vsm8="
         },
         "git_diff_staged": {
           "annotations": {
@@ -1873,22 +1845,19 @@
                 "default": 3,
                 "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
                 "minimum": 0,
-                "title": "Context Lines",
                 "type": "integer"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
             "required": [
               "repo_path"
             ],
-            "title": "diff_stagedArguments",
             "type": "object"
           },
-          "integrity": "sha256-flaO6utoVAB+QX6nB00oDn6y8E+dyD8aXHm0G7MYLJk="
+          "integrity": "sha256-bOzENr7aKbNBenL3bqomgkbejwYWyuTccAcNmaVnUOI="
         },
         "git_diff_summary": {
           "annotations": {
@@ -1902,7 +1871,6 @@
             "properties": {
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               },
               "scope": {
@@ -1912,13 +1880,11 @@
                   "staged",
                   "revision"
                 ],
-                "title": "Scope",
                 "type": "string"
               },
               "target": {
                 "default": "",
                 "description": "Required with scope 'revision', and refused with any other: a branch, tag, commit SHA or relative revision (HEAD~1) to compare the working tree with, or a revision range (main..feature, main...feature)",
-                "title": "Target",
                 "type": "string"
               }
             },
@@ -1926,10 +1892,9 @@
               "repo_path",
               "scope"
             ],
-            "title": "diff_summaryArguments",
             "type": "object"
           },
-          "integrity": "sha256-2ppqMJTo8uCSVswr5wka2leBj/EWvclnbx3qz80HpG0=",
+          "integrity": "sha256-2Z5k/eF7Tr7TB6OM8gNGGwQXakDy8IP8b9M7cBmYX6A=",
           "outputSchema": {
             "$defs": {
               "FileChange": {
@@ -1944,8 +1909,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Lines added; null for a binary file",
-                    "title": "Added"
+                    "description": "Lines added; null for a binary file"
                   },
                   "deleted": {
                     "anyOf": [
@@ -1956,8 +1920,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Lines deleted; null for a binary file",
-                    "title": "Deleted"
+                    "description": "Lines deleted; null for a binary file"
                   },
                   "old_path": {
                     "anyOf": [
@@ -1969,12 +1932,10 @@
                       }
                     ],
                     "default": null,
-                    "description": "Present only for a file Git reports as renamed or copied: the path it came from",
-                    "title": "Old Path"
+                    "description": "Present only for a file Git reports as renamed or copied: the path it came from"
                   },
                   "path": {
                     "description": "The file's path, relative to the repository root. A byte that is not valid UTF-8 is shown as U+FFFD",
-                    "title": "Path",
                     "type": "string"
                   }
                 },
@@ -1994,7 +1955,6 @@
                 "items": {
                   "$ref": "#/$defs/FileChange"
                 },
-                "title": "Files",
                 "type": "array"
               }
             },
@@ -2019,22 +1979,19 @@
                 "default": 3,
                 "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
                 "minimum": 0,
-                "title": "Context Lines",
                 "type": "integer"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
             "required": [
               "repo_path"
             ],
-            "title": "diff_unstagedArguments",
             "type": "object"
           },
-          "integrity": "sha256-xjNEBNgCCBaK3J5Ywe8opIT9y/1boBD/JUpKvwbxkl4="
+          "integrity": "sha256-YAl06lz7tUBlYjEffChvfhpse0dSO4Wt+HxF+kfobRo="
         },
         "git_log": {
           "annotations": {
@@ -2056,19 +2013,16 @@
                   }
                 ],
                 "default": null,
-                "description": "Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
-                "title": "End Timestamp"
+                "description": "Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
               },
               "max_count": {
                 "default": 10,
                 "description": "Maximum number of commits to show. Must be at least 1.",
                 "minimum": 1,
-                "title": "Max Count",
                 "type": "integer"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               },
               "start_timestamp": {
@@ -2081,17 +2035,15 @@
                   }
                 ],
                 "default": null,
-                "description": "Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
-                "title": "Start Timestamp"
+                "description": "Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
               }
             },
             "required": [
               "repo_path"
             ],
-            "title": "logArguments",
             "type": "object"
           },
-          "integrity": "sha256-Nj4nuyDhGqeOpaF+AnGx88HGtSmNEtwi7/lQNIySHtA="
+          "integrity": "sha256-9j6k3UVBN46MWQXSUHZHprYGTXxkurd74qdwCsO+CAE="
         },
         "git_merge": {
           "annotations": {
@@ -2106,17 +2058,14 @@
               "fast_forward_only": {
                 "default": true,
                 "description": "Only fast-forward, failing if the branches have diverged. False allows a merge commit",
-                "title": "Fast Forward Only",
                 "type": "boolean"
               },
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               },
               "source_branch": {
                 "description": "Branch, tag or commit to merge into the current branch",
-                "title": "Source Branch",
                 "type": "string"
               }
             },
@@ -2124,10 +2073,9 @@
               "repo_path",
               "source_branch"
             ],
-            "title": "mergeArguments",
             "type": "object"
           },
-          "integrity": "sha256-eBD4rn+7z0IL8w/sSHW+ID7xO9riOq/C9pQL8EmCtdU="
+          "integrity": "sha256-OtCmoHGLl98i3I32T2ZDr1pLSuYrRqdGR6mFcv3y4u8="
         },
         "git_remote": {
           "annotations": {
@@ -2141,17 +2089,15 @@
             "properties": {
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
             "required": [
               "repo_path"
             ],
-            "title": "remoteArguments",
             "type": "object"
           },
-          "integrity": "sha256-1o39bCTAs/PfLUfpS+DZ6yb9S+d6npK9uPvmfEzNBok="
+          "integrity": "sha256-OxRYhOGlaXpcFIE/gdumv8uQG06OCyGwRgu0WuC/0Tg="
         },
         "git_reset": {
           "annotations": {
@@ -2165,17 +2111,15 @@
             "properties": {
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
             "required": [
               "repo_path"
             ],
-            "title": "resetArguments",
             "type": "object"
           },
-          "integrity": "sha256-rW6RvnF7+/7sUYq0A3PmOOYP63NS1g+KrnJKpAzSEBg="
+          "integrity": "sha256-TlZVuQ7QgKSnJaFVQ1OqM3vSNp09gcA265wX4dzgJPQ="
         },
         "git_show": {
           "annotations": {
@@ -2189,12 +2133,10 @@
             "properties": {
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               },
               "revision": {
                 "description": "The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision",
-                "title": "Revision",
                 "type": "string"
               }
             },
@@ -2202,10 +2144,9 @@
               "repo_path",
               "revision"
             ],
-            "title": "showArguments",
             "type": "object"
           },
-          "integrity": "sha256-W+sFlQSafj9jIsNY6h/IPIhjchE3jSvLd1UYRtW+8sU="
+          "integrity": "sha256-SmoEYxkPC2BJpDzaMVzbVnf3cIx6KvENJnx6DotpJmo="
         },
         "git_status": {
           "annotations": {
@@ -2219,17 +2160,15 @@
             "properties": {
               "repo_path": {
                 "description": "The path to the Git repository.",
-                "title": "Repo Path",
                 "type": "string"
               }
             },
             "required": [
               "repo_path"
             ],
-            "title": "statusArguments",
             "type": "object"
           },
-          "integrity": "sha256-6U6vVOmIdqMGx5imwT8xk6q5H2JX33yNYWOhJD0E1f4="
+          "integrity": "sha256-JFkSo6wJovkYi/6sGuLLg5k6TYT4i+Hx1YrErRtOLsc="
         }
       },
       "transport": "stdio"
@@ -4114,7 +4053,7 @@
       "transport": "stdio"
     },
     "time": {
-      "integrity": "sha256-Vhg+qLJQuCtbkYSH+XO/Q9KunddzwnuD0Gc217KXRB8=",
+      "integrity": "sha256-Kczsp4qt3W+tUuudgUN/h10/Y4fTySeOZu2B48g2wGE=",
       "package": {
         "ecosystem": "pypi",
         "integrity": "sha256-wP5jB8uHFdP5joEFKQJ6zjQ+abtISunyNTm2fiFWiNw=",
@@ -4153,41 +4092,35 @@
                   }
                 ],
                 "default": null,
-                "description": "Calendar date of the time in the source timezone, as YYYY-MM-DD (e.g., '2027-03-15'). Optional: defaults to the current date in the source timezone when omitted. Set it when the time is on another day, since UTC offsets change with daylight saving.",
-                "title": "Date"
+                "description": "Calendar date of the time in the source timezone, as YYYY-MM-DD (e.g., '2027-03-15'). Optional: defaults to the current date in the source timezone when omitted. Set it when the time is on another day, since UTC offsets change with daylight saving."
               },
               "source_timezone": {
                 "default": "Etc/UTC",
                 "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
-                "title": "Source Timezone",
                 "type": "string"
               },
               "target_timezone": {
                 "default": "Etc/UTC",
                 "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
-                "title": "Target Timezone",
                 "type": "string"
               },
               "time": {
                 "description": "Time to convert in 24-hour format: HH:MM, HH:MM:SS or HH:MM:SS.ffffff (1 to 6 fractional digits)",
-                "title": "Time",
                 "type": "string"
               }
             },
             "required": [
               "time"
             ],
-            "title": "convert_timeArguments",
             "type": "object"
           },
-          "integrity": "sha256-8mVFdnKN7V3bcxhAKOT4+5eo4SuWkMUCpmxhewKwINs=",
+          "integrity": "sha256-a/gmqgLAMYkMbMC3i0fQcwKMtl/pJpfqiuNGeDjM2zw=",
           "outputSchema": {
             "$defs": {
               "LaterOccurrence": {
                 "description": "The second reading of an ambiguous source time (#5196).",
                 "properties": {
                   "note": {
-                    "title": "Note",
                     "type": "string"
                   },
                   "source": {
@@ -4197,7 +4130,6 @@
                     "$ref": "#/$defs/TimeResult"
                   },
                   "time_difference": {
-                    "title": "Time Difference",
                     "type": "string"
                   }
                 },
@@ -4213,19 +4145,15 @@
               "TimeResult": {
                 "properties": {
                   "datetime": {
-                    "title": "Datetime",
                     "type": "string"
                   },
                   "day_of_week": {
-                    "title": "Day Of Week",
                     "type": "string"
                   },
                   "is_dst": {
-                    "title": "Is Dst",
                     "type": "boolean"
                   },
                   "timezone": {
-                    "title": "Timezone",
                     "type": "string"
                   }
                 },
@@ -4259,7 +4187,6 @@
                 "$ref": "#/$defs/TimeResult"
               },
               "time_difference": {
-                "title": "Time Difference",
                 "type": "string"
               }
             },
@@ -4285,30 +4212,24 @@
               "timezone": {
                 "default": "Etc/UTC",
                 "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
-                "title": "Timezone",
                 "type": "string"
               }
             },
-            "title": "get_current_timeArguments",
             "type": "object"
           },
-          "integrity": "sha256-3QNR2sNw6W3cUM5U09Z6NhO9e2hbiN1ASuAR++7lNko=",
+          "integrity": "sha256-MA68f46ZQPLOeZ3TBUSWOzTgdR6Oel1gDQbUd3PBe1I=",
           "outputSchema": {
             "properties": {
               "datetime": {
-                "title": "Datetime",
                 "type": "string"
               },
               "day_of_week": {
-                "title": "Day Of Week",
                 "type": "string"
               },
               "is_dst": {
-                "title": "Is Dst",
                 "type": "boolean"
               },
               "timezone": {
-                "title": "Timezone",
                 "type": "string"
               }
             },
@@ -4336,57 +4257,47 @@
                 "default": 0,
                 "description": "Whole days before now",
                 "minimum": 0,
-                "title": "Days Ago",
                 "type": "integer"
               },
               "hours_ago": {
                 "default": 0,
                 "description": "Whole hours before now",
                 "minimum": 0,
-                "title": "Hours Ago",
                 "type": "integer"
               },
               "minutes_ago": {
                 "default": 0,
                 "description": "Whole minutes before now",
                 "minimum": 0,
-                "title": "Minutes Ago",
                 "type": "integer"
               },
               "seconds_ago": {
                 "default": 0,
                 "description": "Whole seconds before now",
                 "minimum": 0,
-                "title": "Seconds Ago",
                 "type": "integer"
               },
               "timezone": {
                 "default": "Etc/UTC",
                 "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
-                "title": "Timezone",
                 "type": "string"
               }
             },
-            "title": "get_time_agoArguments",
             "type": "object"
           },
-          "integrity": "sha256-uuadH88v+vOdnkcmWcqaP133MIM8ikfW04Mmt5Qcflg=",
+          "integrity": "sha256-2RJI8K+omLfYiZGJQ/Z+ImEILvNX/Lg33azryra7rlU=",
           "outputSchema": {
             "properties": {
               "datetime": {
-                "title": "Datetime",
                 "type": "string"
               },
               "day_of_week": {
-                "title": "Day Of Week",
                 "type": "string"
               },
               "is_dst": {
-                "title": "Is Dst",
                 "type": "boolean"
               },
               "timezone": {
-                "title": "Timezone",
                 "type": "string"
               }
             },

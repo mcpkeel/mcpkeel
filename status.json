@@ -1,14 +1,14 @@
 {
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2026-12-19",
   "servers": [
     {
       "name": "context7",
-      "status": "ok",
-      "version": "4.9.14"
+      "status": "drift",
+      "version": "4.9.15"
     },
     {
       "name": "everything",
-      "status": "drift",
+      "status": "ok",
       "version": "2.5.0"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
       "name": "filesystem",
-      "status": "drift",
+      "status": "ok",
       "version": "2.5.0"
     },
     {
@@ -28,17 +28,17 @@
     },
     {
       "name": "memory",
-      "status": "drift",
+      "status": "ok",
       "version": "2.2.4"
     },
     {
       "name": "playwright",
-      "status": "drift",
+      "status": "ok",
       "version": "1.67.0-alpha-2026-12-17"
     },
     {
       "name": "sequential-thinking",
-      "status": "drift",
+      "status": "ok",
       "version": "2.2.2"
     },
     {
