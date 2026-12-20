@@ -1,9 +1,9 @@
 {
-  "lastChecked": "2026-12-19",
+  "lastChecked": "2026-12-20",
   "servers": [
     {
       "name": "context7",
-      "status": "drift",
+      "status": "ok",
       "version": "4.9.15"
     },
     {
@@ -13,7 +13,7 @@
     },
     {
       "name": "fetch",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.18"
     },
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "git",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.18"
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "name": "time",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.18"
     }
   ],
