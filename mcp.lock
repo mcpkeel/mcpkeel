@@ -6,14 +6,14 @@
       "integrity": "sha256-NG2wPMMJ3VGwU6Bm2e8yRhRKaqO4zH/Z/pnxV3ET33Q=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-xRKsqgxQS2BAOXj4kD5rQUqnTYy9BzvdTHGF6umRQrabQGNHFLaKl5cbOumt/MoCQJUmTb5c9yChHb9mIOyEvQ==",
+        "integrity": "sha512-o69s0CUWVisDF4cUCYZCDgkUIZEwhdqQYBja52Hkbr/te+KAtb7o0yDCS7Y1rJMCfgd5FfWwk2UMC790lfhOMA==",
         "name": "@upstash/context7-mcp",
-        "version": "4.9.15"
+        "version": "4.9.17"
       },
       "prompts": {},
       "serverInfo": {
         "name": "Context7",
-        "version": "4.9.15"
+        "version": "4.9.17"
       },
       "source": {
         "args": [
