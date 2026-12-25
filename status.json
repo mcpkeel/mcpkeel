@@ -1,10 +1,10 @@
 {
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2026-12-25",
   "servers": [
     {
       "name": "context7",
-      "status": "ok",
-      "version": "4.9.19"
+      "status": "drift",
+      "version": "4.9.20"
     },
     {
       "name": "everything",
