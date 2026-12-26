@@ -97,9 +97,9 @@
       "integrity": "sha256-4vIWvie/n3wattKtGa81HC2I4BwgCe1XEro3WkFed4U=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-+Ft7ZATXvk3IN+eqxXGxxGg4CHvw2p2MDsv00t9UAPQF5MnEYfdlhHllPwgaNAd0T6Cia0w5cHu3wCLeWEeA8w==",
+        "integrity": "sha512-vVmCwLJuVtTyfBsXZ96XAw+U47LJBGT/dcbkErGK45CFBAkcFO4rQfQWlFYmwasVJ+lr7cwIRjx4v62+DzoShA==",
         "name": "@modelcontextprotocol/server-everything",
-        "version": "2.5.0"
+        "version": "2.5.1"
       },
       "prompts": {
         "args-prompt": {
@@ -161,7 +161,7 @@
       },
       "serverInfo": {
         "name": "mcp-servers/everything",
-        "version": "2.5.0"
+        "version": "2.5.1"
       },
       "source": {
         "args": [
@@ -636,9 +636,9 @@
       "integrity": "sha256-NduMY/5VtQASGkSC0cOtJOqPrVeWw1ZvJ232DOpvXr8=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-/Jo8P3kiIW+tseRKvjQg6e/koRt0Q0hSbx7s5PrJijM=",
+        "integrity": "sha256-/7PEB7INiuFILsjyaD8Z1Epn3rJTNfGGhGts+5pvr2M=",
         "name": "mcp-server-fetch",
-        "version": "2026.12.18"
+        "version": "2026.12.25"
       },
       "prompts": {
         "fetch": {
@@ -655,7 +655,7 @@
       },
       "serverInfo": {
         "name": "mcp-fetch",
-        "version": "2026.12.18"
+        "version": "2026.12.25"
       },
       "source": {
         "args": [
@@ -717,16 +717,16 @@
       "transport": "stdio"
     },
     "filesystem": {
-      "integrity": "sha256-CaPJia7rIqkpjw8+gI6Xirg+rdZcWUrILPO2pT9ZNHk=",
+      "integrity": "sha256-zbNW/DcuFHJwpCxREyjKaKdIac8wUrRGsAzweg3ezW0=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
+        "integrity": "sha512-F3+4O9CY/jEehp3k6vhmi//tD7/ZQ5WafKpfLfeoxS7MgwXpZR/uPqhLckaapy7Sbb0wGwwRPGy1rlIwHed8Fg==",
         "name": "@modelcontextprotocol/server-filesystem",
-        "version": "2.5.0"
+        "version": "2.6.0"
       },
       "serverInfo": {
         "name": "secure-filesystem-server",
-        "version": "2.5.0"
+        "version": "2.6.0"
       },
       "source": {
         "args": [
@@ -1008,7 +1008,7 @@
                       "type": "string"
                     },
                     "oldText": {
-                      "description": "Text to search for. It matches the file's text exactly, except that line endings (LF or CRLF) never matter; when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored, and newText then takes the file's indentation. Whitespace inside a line must match.",
+                      "description": "Text to search for. It matches the file's text exactly, except that line endings (LF or CRLF) never matter; when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored, and newText then takes the file's indentation. Whitespace inside a line must match. An empty oldText is refused unless the file is empty.",
                       "type": "string"
                     }
                   },
@@ -1031,7 +1031,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-PjFePrUYZGvufciVAR5mWQih9PRRwFv6EzdCUW2CyYI=",
+          "integrity": "sha256-lClP3aHlECS6SGfyxnIX1NQ+a692UDgncS0dGwCMzPA=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1203,7 +1203,7 @@
             "openWorldHint": false,
             "readOnlyHint": false
           },
-          "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+          "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. A source that is itself a symbolic link is refused. Both source and destination must be within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1222,7 +1222,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-zfJW7sNkOv6tvWVIAGriNTtS+TKcZZRGfTKxqUlhXYg=",
+          "integrity": "sha256-WurJgEbtLSzM5nMFDPcoCi0iAbLpEIXQ5nmI/tj1RZQ=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1392,7 +1392,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+          "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. One call returns at most 4.00 MB of files: a file that does not fit is reported as an error, as is a binary file. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1410,7 +1410,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-bhqk9Dm37IpGapJSCrPvYVCD6eIOxM9ek/AIHcwJF0E=",
+          "integrity": "sha256-Jjb3p42J4Lcz0Ik8VsRxa6cUepgMDnK50KUAMS16vgc=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1433,7 +1433,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read the complete contents of a file from the file system as text. Always decodes the file as UTF-8, whatever its extension or actual encoding: bytes that are not valid UTF-8 come back as the replacement character U+FFFD, not as an error. To get the exact bytes of a binary file or a file in another encoding, use read_media_file, which returns them as base64. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Only works within allowed directories.",
+          "description": "Read the complete contents of a file from the file system as text. Always decodes the file as UTF-8, whatever its extension or actual encoding: bytes that are not valid UTF-8 come back as the replacement character U+FFFD, not as an error. To get the exact bytes of a binary file or a file in another encoding, use read_media_file, which returns them as base64. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. A file over 4.00 MB is not read whole: use 'head' or 'tail'. Without them, a file with a NUL byte near its start is refused as binary. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
@@ -1459,7 +1459,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-CQlsZ0RFyL2cothusnJTr6187HJnqjFzDDAPp64EJ1A=",
+          "integrity": "sha256-rwJzQ4reYdGUkXrcpjdPSJVKLl4Olg/3Fvw4nL7oes4=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1575,9 +1575,9 @@
       "integrity": "sha256-m1lnqqjMe6eHU/whl0H7NqxF6p8Fv4vArdLc4dEAl2s=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-YB8nD2ZSy+FDbRMWWwKqc/S9b+1SJQyjilANJpGD+E8=",
+        "integrity": "sha256-7dS6R8ez/QjcVmMM6bLx6NFFDvb0wNK7W241kua+T8w=",
         "name": "mcp-server-git",
-        "version": "2026.12.18"
+        "version": "2026.12.25"
       },
       "prompts": {
         "git_commit_message": {
@@ -1612,7 +1612,7 @@
       },
       "serverInfo": {
         "name": "mcp-git",
-        "version": "2026.12.18"
+        "version": "2026.12.25"
       },
       "source": {
         "args": [
@@ -4056,14 +4056,14 @@
       "integrity": "sha256-Kczsp4qt3W+tUuudgUN/h10/Y4fTySeOZu2B48g2wGE=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-wP5jB8uHFdP5joEFKQJ6zjQ+abtISunyNTm2fiFWiNw=",
+        "integrity": "sha256-ocXzcIhVu0kytQjoAGsOHrhvf2fwqT8AeeptIbTX8wM=",
         "name": "mcp-server-time",
-        "version": "2026.12.18"
+        "version": "2026.12.25"
       },
       "prompts": {},
       "serverInfo": {
         "name": "mcp-time",
-        "version": "2026.12.18"
+        "version": "2026.12.25"
       },
       "source": {
         "args": [

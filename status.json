@@ -1,30 +1,30 @@
 {
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-26",
   "servers": [
     {
       "name": "context7",
-      "status": "drift",
+      "status": "ok",
       "version": "4.9.20"
     },
     {
       "name": "everything",
-      "status": "ok",
-      "version": "2.5.0"
+      "status": "drift",
+      "version": "2.5.1"
     },
     {
       "name": "fetch",
-      "status": "ok",
-      "version": "2026.12.18"
+      "status": "drift",
+      "version": "2026.12.25"
     },
     {
       "name": "filesystem",
-      "status": "ok",
-      "version": "2.5.0"
+      "status": "drift",
+      "version": "2.6.0"
     },
     {
       "name": "git",
-      "status": "ok",
-      "version": "2026.12.18"
+      "status": "drift",
+      "version": "2026.12.25"
     },
     {
       "name": "memory",
@@ -43,8 +43,8 @@
     },
     {
       "name": "time",
-      "status": "ok",
-      "version": "2026.12.18"
+      "status": "drift",
+      "version": "2026.12.25"
     }
   ],
   "notChecked": [],
