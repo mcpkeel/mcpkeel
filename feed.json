@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-27",
   "nights": [
     "2026-10-12",
     "2026-10-13",
@@ -74,7 +74,8 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-27"
   ],
   "servers": [
     {
@@ -84,22 +85,22 @@
     },
     {
       "name": "everything",
-      "status": "drift",
+      "status": "ok",
       "version": "2.5.1"
     },
     {
       "name": "fetch",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.25"
     },
     {
       "name": "filesystem",
-      "status": "drift",
+      "status": "ok",
       "version": "2.6.0"
     },
     {
       "name": "git",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.25"
     },
     {
@@ -119,7 +120,7 @@
     },
     {
       "name": "time",
-      "status": "drift",
+      "status": "ok",
       "version": "2026.12.25"
     }
   ],
