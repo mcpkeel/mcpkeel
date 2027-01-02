@@ -2,10 +2,11 @@
 
 Every night, [mcpkeel](https://github.com/mcpkeel/mcpkeel) starts a set of popular public MCP servers the way most configs do, without a pinned version, and compares what they tell an agent with the night before. This branch keeps what it found.
 
-Last checked: **2027-01-01**, 9 servers.
+Last checked: **2027-01-02**, 9 servers.
 
 | Date | Changes | Servers |
 | --- | --- | --- |
+| [2027-01-02](history/2027-01-02.md) | 33 (12 high, 17 medium, 4 low) | `fetch`, `filesystem`, `git`, `memory` |
 | [2026-12-31](history/2026-12-31.md) | 5 (4 high, 1 low) | `context7` |
 | [2026-12-29](history/2026-12-29.md) | 2 (1 high, 1 low) | `context7` |
 | [2026-12-26](history/2026-12-26.md) | 14 (9 high, 5 low) | `everything`, `fetch`, `filesystem`, `git`, `time` |

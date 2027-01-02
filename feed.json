@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2027-01-01",
+  "lastChecked": "2027-01-02",
   "nights": [
     "2026-10-12",
     "2026-10-13",
@@ -80,7 +80,8 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
   "servers": [
     {
@@ -95,23 +96,23 @@
     },
     {
       "name": "fetch",
-      "status": "ok",
-      "version": "2026.12.25"
+      "status": "drift",
+      "version": "2027.1.1"
     },
     {
       "name": "filesystem",
-      "status": "ok",
-      "version": "2.6.0"
+      "status": "drift",
+      "version": "3.0.0"
     },
     {
       "name": "git",
-      "status": "ok",
-      "version": "2026.12.25"
+      "status": "drift",
+      "version": "2027.1.1"
     },
     {
       "name": "memory",
-      "status": "ok",
-      "version": "2.2.4"
+      "status": "drift",
+      "version": "2.2.5"
     },
     {
       "name": "playwright",
@@ -131,6 +132,22 @@
   ],
   "notChecked": [],
   "days": [
+    {
+      "date": "2027-01-02",
+      "changes": 33,
+      "bySeverity": {
+        "critical": 0,
+        "high": 12,
+        "medium": 17,
+        "low": 4
+      },
+      "servers": [
+        "fetch",
+        "filesystem",
+        "git",
+        "memory"
+      ]
+    },
     {
       "date": "2026-12-31",
       "changes": 5,

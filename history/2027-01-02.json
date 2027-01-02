@@ -1,0 +1,249 @@
+{
+  "date": "2027-01-02",
+  "changes": 33,
+  "bySeverity": {
+    "critical": 0,
+    "high": 12,
+    "medium": 17,
+    "low": 4
+  },
+  "servers": [
+    "fetch",
+    "filesystem",
+    "git",
+    "memory"
+  ],
+  "findings": [
+    {
+      "server": "fetch",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "fetch",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK121",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.schema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "medium",
+      "rule": "MK115",
+      "owasp": "MCP03_2025",
+      "kind": "tool.inputSchema.changed"
+    },
+    {
+      "server": "filesystem",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK119",
+      "owasp": "MCP03_2025",
+      "kind": "tool.param.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK112",
+      "owasp": "MCP03_2025",
+      "kind": "tool.description.changed"
+    },
+    {
+      "server": "git",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "git",
+      "severity": "medium",
+      "rule": "MK117",
+      "owasp": "MCP02_2025",
+      "kind": "tool.param.added"
+    },
+    {
+      "server": "git",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    },
+    {
+      "server": "memory",
+      "severity": "high",
+      "rule": "MK106",
+      "owasp": "MCP04_2025",
+      "kind": "server.package.changed"
+    },
+    {
+      "server": "memory",
+      "severity": "low",
+      "rule": "MK105",
+      "owasp": "MCP04_2025",
+      "kind": "server.version.changed"
+    }
+  ]
+}

@@ -636,9 +636,9 @@
       "integrity": "sha256-NduMY/5VtQASGkSC0cOtJOqPrVeWw1ZvJ232DOpvXr8=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-/7PEB7INiuFILsjyaD8Z1Epn3rJTNfGGhGts+5pvr2M=",
+        "integrity": "sha256-HxVmj4JC3AtYb3rKYHNQLgev2ahuwRGTjBgqs0tIDkY=",
         "name": "mcp-server-fetch",
-        "version": "2026.12.25"
+        "version": "2027.1.1"
       },
       "prompts": {
         "fetch": {
@@ -655,7 +655,7 @@
       },
       "serverInfo": {
         "name": "mcp-fetch",
-        "version": "2026.12.25"
+        "version": "2027.1.1"
       },
       "source": {
         "args": [
@@ -717,16 +717,16 @@
       "transport": "stdio"
     },
     "filesystem": {
-      "integrity": "sha256-zbNW/DcuFHJwpCxREyjKaKdIac8wUrRGsAzweg3ezW0=",
+      "integrity": "sha256-NwBibNG+S4ljo5JOYr8VOtljiP0AcKswvkQa3b6DZ9E=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-F3+4O9CY/jEehp3k6vhmi//tD7/ZQ5WafKpfLfeoxS7MgwXpZR/uPqhLckaapy7Sbb0wGwwRPGy1rlIwHed8Fg==",
+        "integrity": "sha512-5UygN7xbEDlKYW859DcQGImR5v8Fy4wiHDORQqXjdREN88TgaC/m+kzt+r4LAYeWlkAjhPBtwy9ZHXJVu00J8Q==",
         "name": "@modelcontextprotocol/server-filesystem",
-        "version": "2.6.0"
+        "version": "3.0.0"
       },
       "serverInfo": {
         "name": "secure-filesystem-server",
-        "version": "2.6.0"
+        "version": "3.0.0"
       },
       "source": {
         "args": [
@@ -747,6 +747,7 @@
           "description": "Append text to the end of a file, creating the file if it does not exist. The existing content is never changed or replaced. The text is appended exactly as given, with no newline added before or after it, so end it with a newline if the next append should start on a new line. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "content": {
                 "description": "Text to append, exactly as given. No newline is added: end it with \\n if the next append should start on a new line.",
@@ -763,7 +764,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-4K+c2uKraRbqFEsXmKFCZvJttvrEpBSdVGJjOJgk8rQ=",
+          "integrity": "sha256-OLHBktozKGj0kkJMgiYxiXeNOlDaZ0QBiK+MtDToy9w=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -789,6 +790,7 @@
           "description": "Copy a file to a new location, without reading its content into the conversation. Copies one regular file, keeping its permissions and modification time; directories are not copied. If the destination exists, the operation will fail: it never overwrites. Both source and destination must be within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "destination": {
                 "description": "Where to create the copy; nothing may exist there yet",
@@ -805,7 +807,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-v5nFdbKnvbGcmIXmrxnaiMio7BePsL/7Jy6ptADJrmg=",
+          "integrity": "sha256-LjJOEGKRzIBYwgoJPH7WG1NcihiJkKAby6BUQvRd+i0=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -831,6 +833,7 @@
           "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The directory to create, with any missing parents; an existing directory is left as is. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -842,7 +845,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-SgXrkaFLXYEWc1KJ27Ko/CE7yRZffm6yIx1ThZMF3b8=",
+          "integrity": "sha256-MrQz7zQ0AzUcBq+u8iH8rwbMJfSStG94iLoMj7krSuc=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -868,6 +871,7 @@
           "description": "Permanently delete one empty directory. A directory that holds anything, hidden files included, is refused: there is no recursive delete. The user is asked to confirm first, and anything but a confirmation deletes nothing. If the client cannot ask the user, the delete is refused unless the server was started to allow it. An allowed directory itself and a symbolic link are refused. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The empty directory to delete. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -879,7 +883,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-n4+TO18HJZ2D/vOqk3DADN2T+cQEtGRrTkJ46To0FWQ=",
+          "integrity": "sha256-LrYGEDa2SmEGT0XrGbRpoJydKrjSes5lEUmnFmxce3w=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -905,6 +909,7 @@
           "description": "Permanently delete one file; there is no trash and no undo. The user is asked to confirm first, and anything but a confirmation deletes nothing. If the client cannot ask the user, the delete is refused unless the server was started to allow it. Refuses a directory (use delete_directory) and a symbolic link, whose target is never deleted. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The file to delete. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -916,7 +921,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-xbxYTfIf3J+NfOdilWXJiJx5XLOAip4clg+JQ9fCimE=",
+          "integrity": "sha256-lZD8jk6wmjMkHI5eQYv6ezabbMSjNotGHLF0iwIH+S0=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -942,6 +947,7 @@
           "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "depth": {
                 "description": "How many levels to descend: 1 lists only the entries directly in path. Directories at the last level have no children array. Omit for the whole tree.",
@@ -951,7 +957,7 @@
               },
               "excludePatterns": {
                 "default": [],
-                "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
+                "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name literally, at any depth ('node_modules' leaves out every node_modules directory, '[id]' every one called [id]); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
                 "items": {
                   "type": "string"
                 },
@@ -967,7 +973,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-KHrbPem4QJw7Jnnw0OhUMWgl9OKrTdJJRzAlu/DBOOE=",
+          "integrity": "sha256-DJRYZHVRQ+3z0Y1YWNSsxysmlEEa3hSi+IcKngN3dOY=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -990,9 +996,10 @@
             "openWorldHint": false,
             "readOnlyHint": false
           },
-          "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. The file must be valid UTF-8 text: any other is refused and left unchanged. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+          "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. The file must be valid UTF-8 text: any other is refused and left unchanged. Returns a git-style diff of the changes, after a line saying whether they were applied or, with dryRun, only previewed. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "dryRun": {
                 "default": false,
@@ -1002,6 +1009,7 @@
               "edits": {
                 "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written.",
                 "items": {
+                  "additionalProperties": false,
                   "properties": {
                     "newText": {
                       "description": "Text to replace with",
@@ -1031,7 +1039,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-lClP3aHlECS6SGfyxnIX1NQ+a692UDgncS0dGwCMzPA=",
+          "integrity": "sha256-o05jg4AK9qBivN3P/VNEgza8uhwFCAX6LbMpySIH4lE=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1057,6 +1065,7 @@
           "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -1068,7 +1077,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-WcswJBQRWT0pp70bsZ7IlgGFeX5SgSZyB6w7YRRoIEI=",
+          "integrity": "sha256-zfJKc/ocb4TJpDg46R9KDNjSDdZz5S4TpZ1VTYRO+BA=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1094,10 +1103,11 @@
           "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {},
             "type": "object"
           },
-          "integrity": "sha256-5aOhv0UH52r9TJg+lCmHGPak+GzI2AAlIfZuQrzolu0=",
+          "integrity": "sha256-X8X5uAYvXRvaIN+13Wq8gZ1SrArRs7rsYHhieEWLqT0=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1123,6 +1133,7 @@
           "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -1134,7 +1145,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-Rdtt0RZ6ywrbnrqDLkHzR9ViOHTpZRyryl0s0eDdoew=",
+          "integrity": "sha256-g4X+1a3MCCfbAS3a6vFd6x8gs79mLFJr1/wB/Nkgfnw=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1160,6 +1171,7 @@
           "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -1180,7 +1192,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-HTdkqTaJt4oLM15QKN6fX7dBmpEx1ItWMO4ALJqcAM0=",
+          "integrity": "sha256-1YT+KeOEa7GdKQx+YODdC7FmjRYHYdWX9fx1YdAUyg4=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1206,6 +1218,7 @@
           "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. A source that is itself a symbolic link is refused. Both source and destination must be within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "destination": {
                 "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -1222,7 +1235,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-WurJgEbtLSzM5nMFDPcoCi0iAbLpEIXQ5nmI/tj1RZQ=",
+          "integrity": "sha256-98xjONW2YPVaGTi3TfsEtBWLmcgwTh31YynzzlnOmN0=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1248,6 +1261,7 @@
           "description": "Read the complete contents of a file as UTF-8 text. DEPRECATED: Use read_text_file instead.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "head": {
                 "description": "If provided, returns only the first N lines of the file",
@@ -1271,7 +1285,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-NAMiDTYGQugLRSTfz98dCtsFlkytGN99txegFvSujGo=",
+          "integrity": "sha256-AQLsgc+KMPOFrtEzadLuQm+pdRARDHE7mF1ITtSUDuY=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1294,9 +1308,10 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Read a file and return its bytes as a base64-encoded content block with a MIME type. The type comes from the file extension alone; the contents are not inspected. Files with a common image or audio extension are returned as image/audio content. Any other file is returned as an embedded resource, as application/octet-stream when its extension is missing or not recognized. To read a UTF-8 text file as text, use read_text_file. Only works within allowed directories.",
+          "description": "Read a file and return its bytes as a base64-encoded content block with a MIME type. The type comes from the file extension alone; the contents are not inspected. Files with a common image or audio extension are returned as image/audio content. Any other file is returned as an embedded resource, as application/octet-stream when its extension is missing or not recognized. A file over 3.50 MB is refused. To read a UTF-8 text file as text, use read_text_file. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "path": {
                 "description": "The image, audio or other file to read as base64. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
@@ -1308,7 +1323,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-kcTH7Y41V0e+GJX+2WA1GZZ7NNVKZ+q3t548tLBn0mw=",
+          "integrity": "sha256-JpAfg5mBqdN4YQTzk6cb8IvAqfwMA3GitPmWJShx20A=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1395,6 +1410,7 @@
           "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. One call returns at most 4.00 MB of files: a file that does not fit is reported as an error, as is a binary file. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "paths": {
                 "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.",
@@ -1410,7 +1426,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-Jjb3p42J4Lcz0Ik8VsRxa6cUepgMDnK50KUAMS16vgc=",
+          "integrity": "sha256-T66opDEqCJHcU3/AgY7XVleG3uZlPkmItzNZRX8j4e8=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1436,6 +1452,7 @@
           "description": "Read the complete contents of a file from the file system as text. Always decodes the file as UTF-8, whatever its extension or actual encoding: bytes that are not valid UTF-8 come back as the replacement character U+FFFD, not as an error. To get the exact bytes of a binary file or a file in another encoding, use read_media_file, which returns them as base64. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. A file over 4.00 MB is not read whole: use 'head' or 'tail'. Without them, a file with a NUL byte near its start is refused as binary. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "head": {
                 "description": "If provided, returns only the first N lines of the file",
@@ -1459,7 +1476,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-rwJzQ4reYdGUkXrcpjdPSJVKLl4Olg/3Fvw4nL7oes4=",
+          "integrity": "sha256-SF0O2Z3kNCJtAKUbUQbKabGtP+HNC7IlarlkTf1uD0Q=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1485,10 +1502,11 @@
           "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "excludePatterns": {
                 "default": [],
-                "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
+                "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name literally, at any depth ('node_modules' leaves out every node_modules directory, '[id]' every one called [id]); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
                 "items": {
                   "type": "string"
                 },
@@ -1499,7 +1517,7 @@
                 "type": "string"
               },
               "pattern": {
-                "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth.",
+                "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth. A leading '#' or '!' is part of the name, not a comment or a negation: to leave entries out, use excludePatterns.",
                 "type": "string"
               }
             },
@@ -1509,7 +1527,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-hcbGRIuDQuWwAz3xDZ+5AHfqw3Yc6Y3cc7bnkvbjGyc=",
+          "integrity": "sha256-HXI6YCMSpdwGqx+bq7Y37nlzvPks/Yw170d4aIFT/jc=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1535,6 +1553,7 @@
           "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
           "inputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
             "properties": {
               "content": {
                 "description": "The complete text the file will contain, replacing any it had",
@@ -1551,7 +1570,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-+bmMx4Qz/9QOqB8YL6LGBy/E+jiPLvsv2dpuP6DMOY8=",
+          "integrity": "sha256-dZsX98bshllPLZA9MowoNxxv01encAeUq0mmjw5jiBM=",
           "outputSchema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "additionalProperties": false,
@@ -1572,12 +1591,12 @@
     },
     "git": {
       "instructions": "This server is confined to the Git repository at /home/runner/work/mcpkeel/mcpkeel. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
-      "integrity": "sha256-m1lnqqjMe6eHU/whl0H7NqxF6p8Fv4vArdLc4dEAl2s=",
+      "integrity": "sha256-isxVbV+heK7iZy2hFD2kvf92YfTWfGXc6hc/6RR08u0=",
       "package": {
         "ecosystem": "pypi",
-        "integrity": "sha256-7dS6R8ez/QjcVmMM6bLx6NFFDvb0wNK7W241kua+T8w=",
+        "integrity": "sha256-PiYzBy9GaSy4P0VMbYrj4FXpT9bFKnsYqZu1RcH+NQs=",
         "name": "mcp-server-git",
-        "version": "2026.12.25"
+        "version": "2027.1.1"
       },
       "prompts": {
         "git_commit_message": {
@@ -1612,7 +1631,7 @@
       },
       "serverInfo": {
         "name": "mcp-git",
-        "version": "2026.12.25"
+        "version": "2027.1.1"
       },
       "source": {
         "args": [
@@ -1814,6 +1833,14 @@
                 "minimum": 0,
                 "type": "integer"
               },
+              "paths": {
+                "default": [],
+                "description": "Limit the diff to these files and directories, relative to the repository root. Each is a literal name, not a pattern. Omit it, or pass an empty list, for every change",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
               "repo_path": {
                 "description": "The path to the Git repository.",
                 "type": "string"
@@ -1829,7 +1856,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-eh9fUagBtW3h3YcQz61uaqZXEe+ac+qdR5g2IQ0Vsm8="
+          "integrity": "sha256-ZxlvyQlM0JJ3teGVl2DFmWX2CLsg9GwsH99twj1q8t0="
         },
         "git_diff_staged": {
           "annotations": {
@@ -2013,7 +2040,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+                "description": "Optional: only show commits at or before this time. Omit for no upper bound. A YYYY-MM-DD date means the end of that day, so the whole day is included. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024'). Without a time, any form but YYYY-MM-DD means the current time of day on that date."
               },
               "max_count": {
                 "default": 10,
@@ -2035,7 +2062,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+                "description": "Optional: only show commits at or after this time. Omit for no lower bound. A YYYY-MM-DD date means the start of that day. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024'). Without a time, any form but YYYY-MM-DD means the current time of day on that date."
               }
             },
             "required": [
@@ -2043,7 +2070,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-9j6k3UVBN46MWQXSUHZHprYGTXxkurd74qdwCsO+CAE="
+          "integrity": "sha256-di7W2Mv/nF/aN0UYY81nMv66/4vghT7LVd0r0EtbN6w="
         },
         "git_merge": {
           "annotations": {
@@ -2128,7 +2155,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+          "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>. A merge commit names its parents on a Merge line and shows only the hunks that differ from every parent, so a clean merge usually shows no patch; git_diff with target <merge>^..<merge> shows what the merge brought in",
           "inputSchema": {
             "properties": {
               "repo_path": {
@@ -2146,7 +2173,7 @@
             ],
             "type": "object"
           },
-          "integrity": "sha256-SmoEYxkPC2BJpDzaMVzbVnf3cIx6KvENJnx6DotpJmo="
+          "integrity": "sha256-J+BGC95tSu5ivFvaJKuqBB/mk/RUpeDXAEHH0YgIQKw="
         },
         "git_status": {
           "annotations": {
@@ -2177,13 +2204,13 @@
       "integrity": "sha256-y2FVJ+OIJDAFqDpVbrqVOFmKbE/lgKDqYSYuQeIlGc4=",
       "package": {
         "ecosystem": "npm",
-        "integrity": "sha512-8ltZxbSU3+dQKDB49UTfCMhSILKdvvTCtsGf8CKiLWq9Plq73fRmSKSJV9tS1Sa+OsKeexln+WXjWPkK9bg+Ow==",
+        "integrity": "sha512-mrW2qbWCgxDwj7qaLDK74256CIfvh3dxhpAsLaz+vfnjedCwEeJB9yldpxlRnHVpbYP61R6njRcg+h3L7rcMCA==",
         "name": "@modelcontextprotocol/server-memory",
-        "version": "2.2.4"
+        "version": "2.2.5"
       },
       "serverInfo": {
         "name": "memory-server",
-        "version": "2.2.4"
+        "version": "2.2.5"
       },
       "source": {
         "args": [
